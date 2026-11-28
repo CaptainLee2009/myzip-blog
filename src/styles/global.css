@@ -2,6 +2,9 @@
 	--accent: #2563eb;
 	--accent-hover: #1d4ed8;
 	--accent-soft: #eff6ff;
+	--btn-primary-bg: #2563eb;
+	--btn-primary-hover: #1d4ed8;
+	--btn-primary-ink: #ffffff;
 	--bg: #ffffff;
 	--surface: #f8fafc;
 	--surface-hover: #f1f5f9;
@@ -22,6 +25,10 @@
 		--accent: #60a5fa;
 		--accent-hover: #93c5fd;
 		--accent-soft: rgba(59, 130, 246, 0.14);
+		/* Keep primary button surfaces >= 5.17:1 WCAG AA contrast against white text in dark mode */
+		--btn-primary-bg: #2563eb;
+		--btn-primary-hover: #1d4ed8;
+		--btn-primary-ink: #ffffff;
 		--bg: #0b1120;
 		--surface: #111c33;
 		--surface-hover: #172542;
@@ -170,8 +177,8 @@ hr {
 	gap: 0.4rem;
 	padding: 0.6rem 1.15rem;
 	border-radius: 999px;
-	background: var(--accent);
-	color: #ffffff;
+	background: var(--btn-primary-bg);
+	color: var(--btn-primary-ink);
 	font-size: 0.92rem;
 	font-weight: 700;
 	text-decoration: none;
@@ -181,8 +188,8 @@ hr {
 }
 
 .btn-primary:hover {
-	background: var(--accent-hover);
-	color: #ffffff;
+	background: var(--btn-primary-hover);
+	color: var(--btn-primary-ink);
 	transform: translateY(-1px);
 }
 

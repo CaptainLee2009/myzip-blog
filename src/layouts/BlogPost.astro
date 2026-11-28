@@ -5,13 +5,15 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import LiveEventsStrip from '../components/LiveEventsStrip.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	slug?: string;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, category, ctaZip, slug } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, ctaZip, liveEventsZip, slug } = Astro.props;
 const targetZip = ctaZip || '94107';
+const altZip = targetZip === '94102' ? '94107' : '94102';
 const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 ---
 
@@ -59,6 +61,14 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 					)
 				}
 
+				{
+					liveEventsZip && (
+						<div class="live-hub-wrap">
+							<LiveEventsStrip zip={liveEventsZip} utmMedium={`hub_${liveEventsZip}`} />
+						</div>
+					)
+				}
+
 				<div class="prose">
 					<slot />
 				</div>
@@ -81,9 +91,9 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 						</a>
 						<a
 							class="btn-secondary"
-							href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=story_cta"
+							href={`https://my.zip/us/${altZip}/events?s=share&utm_source=blog&utm_medium=story_cta`}
 						>
-							SF 94102
+							SF {altZip}
 						</a>
 						<button type="button" class="btn-secondary" id="copy-story-link">Copy link</button>
 					</div>

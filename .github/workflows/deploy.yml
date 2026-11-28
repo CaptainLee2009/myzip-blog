@@ -3,6 +3,9 @@ name: Deploy Blog to GitHub Pages
 on:
   push:
     branches: [main]
+  # Refresh Living SF Events Hubs every Mon & Thu at 07:30 PT (15:30 UTC during PST / 08:30 PDT)
+  schedule:
+    - cron: '30 15 * * 1,4'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-progress: false
 
 jobs:
   build:
@@ -24,6 +27,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+
+      - name: Install Hangul / CJK fonts for sharp OG cards
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fontconfig
+          fc-cache -f
 
       - name: Install dependencies
         run: npm ci
@@ -49,3 +58,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Push updated URLs to IndexNow (Bing / Naver / Perplexity / ChatGPT Search)
+        continue-on-error: true
+        run: |
+          INDEXNOW_KEY="b7e4c92a1f8d4e60a3c5f192d8b4e701"
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{
+              \"host\": \"blog.my.zip\",
+              \"key\": \"${INDEXNOW_KEY}\",
+              \"keyLocation\": \"https://blog.my.zip/${INDEXNOW_KEY}.txt\",
+              \"urlList\": [
+                \"https://blog.my.zip/\",
+                \"https://blog.my.zip/blog/\",
+                \"https://blog.my.zip/blog/sf-events-pilot-94107/\",
+                \"https://blog.my.zip/blog/sf-events-hayes-valley-94102/\",
+                \"https://blog.my.zip/blog/why-auto-scraped-sf-event-calendars-break/\"
+              ]
+            }" && echo "IndexNow ping succeeded" || echo "IndexNow ping failed (non-fatal)"

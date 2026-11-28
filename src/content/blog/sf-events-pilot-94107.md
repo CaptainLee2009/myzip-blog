@@ -1,37 +1,32 @@
 ---
-title: 'Curated Local Events in San Francisco (94107 & 94102)'
-description: 'Hand-picked local events twice a week for SoMa, Mission Bay, Civic Center, and Hayes Valley — no login wall, direct RSVP links.'
+title: 'Curated Local Events in San Francisco 94107 (SoMa, Potrero & Dogpatch)'
+description: 'Auto-synced twice weekly from my.zip — hand-picked AI/tech meetups, museums, and neighborhood events across 94107 with zero login wall and direct RSVP links.'
 pubDate: '2026-11-26'
-updatedDate: '2026-11-26'
+updatedDate: '2026-11-28'
 heroImage: '../../assets/neighborhood.jpg'
-category: 'Neighborhoods'
+category: 'SF 94107 Hub'
 ctaZip: '94107'
+liveEventsZip: '94107'
 ---
 
-Finding out what's happening a few blocks away shouldn't take five tabs and three calendars.
+Finding out what is happening a few blocks away in **SoMa, South Park, Potrero Hill, Dogpatch, or Mission Bay (`94107`)** should not take five open tabs and three calendar subscriptions.
 
-We're starting a local events pilot in two San Francisco ZIP codes:
-- **SoMa / Mission Bay / Potrero / Dogpatch:** [my.zip/us/94107/events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story)
-- **Civic Center / Hayes Valley:** [my.zip/us/94102/events](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=story)
+The live strip above pulls directly from [my.zip/us/94107/events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story) and refreshes automatically every Monday and Thursday morning. Every listing is public, ad-free, and links straight to the organizer's official RSVP page.
 
-Every listing is public, ad-free, and links straight to the organizer's official RSVP page.
+Looking for **Hayes Valley or Civic Center** instead? Open our sister hub for [SF 94102 Events](/blog/sf-events-hayes-valley-94102/).
 
 ## Hand-curated, not scraped
 
-We tried auto-importing calendar feeds early on. Venues broke, duplicates piled up, and off-neighborhood spam crowded out real local events.
+We tried auto-importing calendar feeds early on. Venues broke, duplicates piled up, and events in neighboring ZIP codes (`94158` or `94103`) leaked into `94107`. We wrote up the exact failure modes in [Why Auto-Scraped SF Event Calendars Break](/blog/why-auto-scraped-sf-event-calendars-break/).
 
-Now we curate **Monday and Thursday drops** by hand — written in our own words, checked against the organizer's page, and paced calmly so the timeline stays readable.
+Now we curate **Monday and Thursday drops** by hand — written in our own words, checked against the organizer's official page, and paced calmly (5–8 items per week) so the timeline stays readable.
 
-## Coming up in 94107 & 94102
+## What belongs on the 94107 board
 
-- **[Civic Center Plaza Tree Lighting](https://my.zip/post/cur_e2013f5a519106dd?s=share&utm_source=blog&utm_medium=story)** *(Wed Dec 2, `94102`)* — Free annual tree lighting, live performances, and Makers Village in Civic Center Plaza.
-- **[Omarchy SF Meetup @ Cloudflare](https://my.zip/post/cur_56190533a8916b27?s=share&utm_source=blog&utm_medium=story)** *(Wed Dec 2, `94107`)* — Local builder meetup at 101 Townsend St in SoMa.
-- **[JB Blunk Film Screening + Talk](https://my.zip/post/cur_20261202_sfmcd_jb_blunk_screening?s=share&utm_source=blog&utm_medium=story)** *(Wed Dec 2, `94107`)* — Museum of Craft and Design in Dogpatch.
-- **[Asian Art Museum: Mahjong & Mocktails](https://my.zip/post/cur_235da871d9e2ca7c?s=share&utm_source=blog&utm_medium=story)** *(Thu Dec 3, `94102`)* — Thursday evening drop-in games and instruction at 200 Larkin St.
-- **[AI Tinkerers SF: Agent Infrastructure Night](https://my.zip/post/cur_20261203_ai_tinkerers_agent_infra?s=share&utm_source=blog&utm_medium=story)** *(Thu Dec 3, `94102`)* — Live demos and hacking on agent tooling.
-- **[PlayGround Twisted Holiday Opening Night](https://my.zip/post/cur_20261204_playground_twisted_holiday?s=share&utm_source=blog&utm_medium=story)** *(Fri Dec 4, `94107`)* — Potrero Stage fringe theater kickoff.
-- **[Agentic AI Year in Review @ GitHub](https://my.zip/post/cur_20261208_agentic_ai_year_in_review?s=share&utm_source=blog&utm_medium=story)** & **[Software Factory Engineering @ Bright Data](https://my.zip/post/cur_20261208_agentic_ai_software_factory?s=share&utm_source=blog&utm_medium=story)** *(Tue Dec 8, `94107`)* — SoMa engineering panels and demos.
+- **Brannan, Townsend & 2nd St builder nights:** Engineering demos, open-source meetups, and AI infrastructure talks hosted inside `94107`.
+- **Dogpatch & 3rd St arts and markets:** Museum of Craft and Design free Thursdays, 22nd Street holiday markets, and studio open houses.
+- **Potrero Hill & 18th St stages:** Potrero Stage theater runs, Bottom of the Hill shows, and neighborhood meetings.
 
 ## Try it
 
-Browse [94107](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story) or [94102](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=story), tap **Interested** on anything you might go to, or share a card with a neighbor. Hosting something local? Sign in on [94107](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story) or [94102](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=story) and post your event straight to the neighborhood timeline.
+Browse [my.zip/us/94107/events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story), tap **Interested** on anything you might go to, or share a card with a neighbor. Hosting something inside `94107`? Sign in on [94107 Events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=story) and add it directly to the timeline.
