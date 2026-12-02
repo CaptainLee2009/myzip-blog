@@ -34,6 +34,13 @@ const [featured, ...rest] = posts;
 					Updates and stories from <a href="https://my.zip?s=share&utm_source=blog&utm_medium=hero">MyZip</a> — live timelines for your ZIP code.
 				</p>
 
+				<div class="pilot-pills" aria-label="Featured live neighborhoods">
+					<span class="pills-label">Live right now:</span>
+					<a class="pill pill-featured" href="https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF SoMa · 94107 Events</a>
+					<a class="pill pill-featured" href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF Hayes Valley · 94102 Events</a>
+					<a class="pill" href="https://my.zip/us/95129?s=share&utm_source=blog&utm_medium=pilot_pill">San Jose · 95129</a>
+				</div>
+
 				<form class="zip-jump" id="zip-jump-form" action="https://my.zip/search" method="get">
 					<label for="zip-input" class="sr-only">Enter a US ZIP code or neighborhood to open on my.zip</label>
 					<input
@@ -41,18 +48,11 @@ const [featured, ...rest] = posts;
 						name="q"
 						type="text"
 						maxlength="60"
-						placeholder="Enter a US ZIP or place (e.g. 94107, 94102, 95129)"
+						placeholder="Or enter another US ZIP (e.g. 94107, 94102, 95129)"
 						autocomplete="postal-code"
 					/>
 					<button type="submit" class="btn-primary">Open Timeline &rarr;</button>
 				</form>
-
-				<div class="pilot-pills" aria-label="Featured live neighborhoods">
-					<span class="pills-label">Live right now:</span>
-					<a class="pill" href="https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF SoMa · 94107 Events</a>
-					<a class="pill" href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF Civic Center · 94102 Events</a>
-					<a class="pill" href="https://my.zip/us/95129?s=share&utm_source=blog&utm_medium=pilot_pill">Cupertino · 95129</a>
-				</div>
 			</section>
 
 			{
@@ -175,8 +175,9 @@ const [featured, ...rest] = posts;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.45rem;
-		font-size: 0.84rem;
+		gap: 0.5rem;
+		font-size: 0.88rem;
+		margin-bottom: 1.1rem;
 	}
 	.pills-label {
 		color: var(--ink-subtle);
@@ -184,14 +185,19 @@ const [featured, ...rest] = posts;
 		margin-right: 0.2rem;
 	}
 	.pill {
-		padding: 0.25rem 0.7rem;
+		padding: 0.34rem 0.82rem;
 		border-radius: 999px;
 		background: var(--surface);
 		border: 1px solid var(--border);
 		color: var(--ink-muted);
 		text-decoration: none;
 		font-weight: 700;
-		transition: border-color 0.15s ease, color 0.15s ease;
+		transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+	}
+	.pill-featured {
+		background: var(--accent-soft);
+		border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+		color: var(--accent);
 	}
 	.pill:hover {
 		border-color: var(--accent);

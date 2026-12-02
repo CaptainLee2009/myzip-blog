@@ -7,6 +7,9 @@ export interface OgCardOptions {
 	dateLabel?: string;
 }
 
+const OG_FONT_STACK =
+	"DejaVu Sans, Liberation Sans, Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, Helvetica, sans-serif";
+
 function escapeXml(value: string): string {
 	return value
 		.replace(/&/g, '&amp;')
@@ -16,15 +19,42 @@ function escapeXml(value: string): string {
 		.replace(/'/g, '&apos;');
 }
 
-function truncateAtWord(text: string, maxChars: number): string {
-	if (text.length <= maxChars) return text;
-	const sliced = text.slice(0, maxChars - 1);
+function isWideChar(codePoint: number): boolean {
+	return (
+		(codePoint >= 0x1100 && codePoint <= 0x11ff) || // Hangul Jamo
+		(codePoint >= 0x3000 && codePoint <= 0x303f) || // CJK Symbols & Punctuation
+		(codePoint >= 0x3130 && codePoint <= 0x318f) || // Hangul Compatibility Jamo
+		(codePoint >= 0x4e00 && codePoint <= 0x9fff) || // CJK Unified Ideographs
+		(codePoint >= 0xac00 && codePoint <= 0xd7af) || // Hangul Syllables
+		(codePoint >= 0xff01 && codePoint <= 0xff60) // Fullwidth Forms
+	);
+}
+
+function visualWidth(text: string): number {
+	let width = 0;
+	for (const ch of text) {
+		const cp = ch.codePointAt(0) ?? 0;
+		width += isWideChar(cp) ? 1.8 : 1;
+	}
+	return width;
+}
+
+function truncateAtWord(text: string, maxUnits: number): string {
+	if (visualWidth(text) <= maxUnits) return text;
+	let width = 0;
+	let sliced = '';
+	for (const ch of text) {
+		const w = isWideChar(ch.codePointAt(0) ?? 0) ? 1.8 : 1;
+		if (width + w > maxUnits - 1) break;
+		sliced += ch;
+		width += w;
+	}
 	const lastSpace = sliced.lastIndexOf(' ');
-	const base = lastSpace > Math.floor(maxChars * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+	const base = lastSpace > Math.floor(sliced.length * 0.6) ? sliced.slice(0, lastSpace) : sliced;
 	return `${base.replace(/[,;:\-—]+$/, '').trimEnd()}…`;
 }
 
-function wrapLines(text: string, maxChars: number, maxLines: number): string[] {
+function wrapLines(text: string, maxUnits: number, maxLines: number): string[] {
 	const words = text.trim().split(/\s+/).filter(Boolean);
 	if (words.length === 0) return [];
 
@@ -34,21 +64,21 @@ function wrapLines(text: string, maxChars: number, maxLines: number): string[] {
 	for (let i = 0; i < words.length; i++) {
 		const word = words[i];
 		const candidate = current ? `${current} ${word}` : word;
-		if (candidate.length <= maxChars || !current) {
+		if (visualWidth(candidate) <= maxUnits || !current) {
 			current = candidate;
 		} else {
 			lines.push(current);
 			current = word;
 			if (lines.length === maxLines - 1) {
 				const remaining = [current, ...words.slice(i + 1)].join(' ');
-				lines.push(truncateAtWord(remaining, maxChars));
+				lines.push(truncateAtWord(remaining, maxUnits));
 				return lines;
 			}
 		}
 	}
 
 	if (current) {
-		lines.push(truncateAtWord(current, maxChars));
+		lines.push(truncateAtWord(current, maxUnits));
 	}
 
 	return lines.slice(0, maxLines);
@@ -68,21 +98,22 @@ export async function renderOgCardPng({
 	const descStartY = titleStartY + titleLines.length * titleLineHeight + 22;
 	const descLineHeight = 36;
 
-	const safeCategory = escapeXml(category.toUpperCase().slice(0, 28));
-	const badgeWidth = Math.max(124, Math.min(340, safeCategory.length * 11 + 42));
+	const rawCategory = category.toUpperCase().slice(0, 28);
+	const safeCategory = escapeXml(rawCategory);
+	const badgeWidth = Math.max(124, Math.min(380, Math.round(visualWidth(rawCategory) * 11 + 44)));
 	const safeDate = escapeXml(dateLabel);
 
 	const titleSpans = titleLines
 		.map(
 			(line, idx) =>
-				`<text x="84" y="${titleStartY + idx * titleLineHeight}" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#0f172a">${escapeXml(line)}</text>`,
+				`<text x="84" y="${titleStartY + idx * titleLineHeight}" font-family="${OG_FONT_STACK}" font-size="54" font-weight="700" fill="#0f172a">${escapeXml(line)}</text>`,
 		)
 		.join('\n  ');
 
 	const descSpans = descLines
 		.map(
 			(line, idx) =>
-				`<text x="84" y="${descStartY + idx * descLineHeight}" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#475569">${escapeXml(line)}</text>`,
+				`<text x="84" y="${descStartY + idx * descLineHeight}" font-family="${OG_FONT_STACK}" font-size="25" font-weight="400" fill="#475569">${escapeXml(line)}</text>`,
 		)
 		.join('\n  ');
 
@@ -105,19 +136,19 @@ export async function renderOgCardPng({
   <circle cx="1145" cy="115" r="76" fill="#dbeafe" />
 
   <rect x="84" y="64" width="46" height="46" rx="12" fill="#2563eb" />
-  <text x="107" y="96" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ffffff">M</text>
-  <text x="146" y="96" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f172a">MyZip Blog</text>
+  <text x="107" y="96" text-anchor="middle" font-family="${OG_FONT_STACK}" font-size="26" font-weight="700" fill="#ffffff">M</text>
+  <text x="146" y="96" font-family="${OG_FONT_STACK}" font-size="26" font-weight="700" fill="#0f172a">MyZip Blog</text>
 
   <rect x="314" y="69" width="${badgeWidth}" height="36" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
-  <text x="${314 + Math.round(badgeWidth / 2)}" y="93" text-anchor="middle" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#2563eb" letter-spacing="1.2">${safeCategory}</text>
+  <text x="${314 + Math.round(badgeWidth / 2)}" y="93" text-anchor="middle" font-family="${OG_FONT_STACK}" font-size="16" font-weight="700" fill="#2563eb" letter-spacing="1.2">${safeCategory}</text>
 
   ${titleSpans}
   ${descSpans}
 
   <line x1="84" y1="534" x2="1116" y2="534" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="84" y="576" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2563eb">blog.my.zip</text>
-  <text x="232" y="576" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#64748b">·  Hyper-local Agentic Timeline</text>
-  <text x="1116" y="576" text-anchor="end" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#475569">${safeDate}</text>
+  <text x="84" y="576" font-family="${OG_FONT_STACK}" font-size="22" font-weight="700" fill="#2563eb">blog.my.zip</text>
+  <text x="232" y="576" font-family="${OG_FONT_STACK}" font-size="21" font-weight="400" fill="#64748b">·  Hyper-local Agentic Timeline</text>
+  <text x="1116" y="576" text-anchor="end" font-family="${OG_FONT_STACK}" font-size="21" font-weight="700" fill="#475569">${safeDate}</text>
 </svg>`;
 
 	const pngBuffer = await sharp(Buffer.from(svg))

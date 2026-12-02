@@ -1,0 +1,242 @@
+---
+import { fetchUpcomingEvents, formatEventWhen, formatSyncDate } from '../lib/events';
+
+interface Props {
+	zip: string;
+	title?: string;
+	limit?: number;
+	utmMedium?: string;
+}
+
+const { zip, title, limit = 8, utmMedium = 'living_hub' } = Astro.props;
+const { events, source, syncedAt } = await fetchUpcomingEvents(zip, limit);
+
+const zipLabels: Record<string, string> = {
+	'94107': 'SoMa · Potrero · Dogpatch · Mission Bay (94107)',
+	'94102': 'Hayes Valley · Civic Center (94102)',
+};
+
+const heading = title || `Upcoming in ${zipLabels[zip] || zip}`;
+const syncLabel = formatSyncDate(syncedAt);
+const boardUrl = `https://my.zip/us/${zip}/events?s=share&utm_source=blog&utm_medium=${utmMedium}`;
+
+const eventJsonLd = events.map((ev) => ({
+	'@context': 'https://schema.org',
+	'@type': 'Event',
+	name: ev.title,
+	startDate: ev.startsAt,
+	...(ev.endsAt ? { endDate: ev.endsAt } : {}),
+	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+	eventStatus: 'https://schema.org/EventScheduled',
+	isAccessibleForFree: ev.isFree,
+	url: `https://my.zip/post/${ev.id}`,
+	location: {
+		'@type': 'Place',
+		name: ev.venueName || `San Francisco ${zip}`,
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: ev.venueAddress || undefined,
+			addressLocality: 'San Francisco',
+			addressRegion: 'CA',
+			postalCode: zip,
+			addressCountry: 'US',
+		},
+	},
+}));
+
+const jsonLdString =
+	eventJsonLd.length > 0 ? JSON.stringify(eventJsonLd).replace(/</g, '\\u003c') : null;
+---
+
+<section class="live-events-strip" aria-label={heading}>
+	<div class="strip-head">
+		<div>
+			<span class="badge">{source === 'live' ? 'Synced Live from my.zip' : 'Curated on my.zip'}</span>
+			<h2>{heading}</h2>
+		</div>
+		<span class="sync-meta">
+			{events.length > 0 ? `${events.length} upcoming` : 'Live board'} · Updated {syncLabel}
+		</span>
+	</div>
+
+	{
+		events.length > 0 ? (
+			<ul class="event-cards">
+				{events.map((ev) => (
+					<li>
+						<a
+							class="event-card"
+							href={`https://my.zip/post/${ev.id}?s=share&utm_source=blog&utm_medium=${utmMedium}`}
+						>
+							<div class="event-top">
+								<span class="event-when">{formatEventWhen(ev.startsAt, ev.endsAt)}</span>
+								<div class="event-tags">
+									{ev.isFree && <span class="tag-free">Free</span>}
+									{ev.eventTag && <span class="tag-cat">{ev.eventTag}</span>}
+								</div>
+							</div>
+							<h3>{ev.title}</h3>
+							{(ev.venueName || ev.venueAddress) && (
+								<p class="event-venue">
+									{ev.venueName}
+									{ev.venueName && ev.venueAddress && !ev.venueAddress.startsWith(ev.venueName)
+										? ` · ${ev.venueAddress}`
+										: !ev.venueName
+											? ev.venueAddress
+											: ''}
+								</p>
+							)}
+							<span class="event-cta">Open card &amp; RSVP &rarr;</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p class="strip-empty">
+				Check the live <a href={boardUrl}>my.zip/{zip} events board</a> for this week's hand-picked drops.
+			</p>
+		)
+	}
+
+	<div class="strip-footer">
+		<a class="btn-primary" href={boardUrl}>
+			Open Full {zip} Events Board &rarr;
+		</a>
+		<span class="strip-note">Zero login wall · Direct organizer RSVP links</span>
+	</div>
+
+	{jsonLdString && <script is:inline type="application/ld+json" set:html={jsonLdString} />}
+</section>
+
+<style>
+	.live-events-strip {
+		margin: 2rem 0 2.5rem;
+		padding: 1.5rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+	}
+	.strip-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+	.strip-head h2 {
+		margin: 0.55rem 0 0;
+		font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+	}
+	.sync-meta {
+		font-size: 0.82rem;
+		color: var(--ink-subtle);
+		font-weight: 700;
+	}
+	.event-cards {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.25rem;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+	}
+	.event-card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 1.05rem 1.1rem;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border);
+		background: var(--bg);
+		text-decoration: none;
+		color: inherit;
+		transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+	}
+	.event-card:hover {
+		border-color: var(--accent);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-sm);
+	}
+	.event-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem;
+		margin-bottom: 0.45rem;
+	}
+	.event-when {
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+	.event-tags {
+		display: inline-flex;
+		gap: 0.35rem;
+	}
+	.tag-free,
+	.tag-cat {
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		padding: 0.12rem 0.45rem;
+		border-radius: 999px;
+	}
+	.tag-free {
+		background: rgba(16, 185, 129, 0.14);
+		color: #047857;
+	}
+	@media (prefers-color-scheme: dark) {
+		.tag-free {
+			color: #34d399;
+		}
+	}
+	.tag-cat {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--ink-subtle);
+	}
+	.event-card h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1.02rem;
+		line-height: 1.3;
+		color: var(--ink);
+	}
+	.event-venue {
+		margin: 0 0 0.75rem;
+		font-size: 0.85rem;
+		line-height: 1.45;
+		color: var(--ink-muted);
+		flex: 1;
+	}
+	.event-cta {
+		font-size: 0.84rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+	.strip-empty {
+		margin: 0 0 1.25rem;
+		font-size: 0.95rem;
+	}
+	.strip-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.85rem;
+	}
+	.strip-note {
+		font-size: 0.84rem;
+		color: var(--ink-subtle);
+	}
+	@media (max-width: 700px) {
+		.live-events-strip {
+			padding: 1.1rem;
+		}
+		.event-cards {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
