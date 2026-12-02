@@ -30,7 +30,7 @@ function isWideChar(codePoint: number): boolean {
 	);
 }
 
-function visualWidth(text: string): number {
+export function visualWidth(text: string): number {
 	let width = 0;
 	for (const ch of text) {
 		const cp = ch.codePointAt(0) ?? 0;
@@ -54,30 +54,84 @@ function truncateAtWord(text: string, maxUnits: number): string {
 	return `${base.replace(/[,;:\-—]+$/, '').trimEnd()}…`;
 }
 
-function wrapLines(text: string, maxUnits: number, maxLines: number): string[] {
-	const words = text.trim().split(/\s+/).filter(Boolean);
-	if (words.length === 0) return [];
+function splitLongToken(token: string, maxUnits: number): string[] {
+	if (visualWidth(token) <= maxUnits) return [token];
+	const chunks: string[] = [];
+	let chunk = '';
+	let width = 0;
+
+	for (const ch of token) {
+		const w = isWideChar(ch.codePointAt(0) ?? 0) ? 1.8 : 1;
+		if (chunk && width + w > maxUnits) {
+			chunks.push(chunk);
+			chunk = ch;
+			width = w;
+		} else {
+			chunk += ch;
+			width += w;
+		}
+	}
+
+	if (chunk) chunks.push(chunk);
+	return chunks;
+}
+
+export function wrapLines(text: string, maxUnits: number, maxLines: number): string[] {
+	const rawWords = text.trim().split(/\s+/).filter(Boolean);
+	if (rawWords.length === 0 || maxLines <= 0) return [];
 
 	const lines: string[] = [];
 	let current = '';
 
-	for (let i = 0; i < words.length; i++) {
-		const word = words[i];
+	for (let i = 0; i < rawWords.length; i++) {
+		const word = rawWords[i];
+
+		if (lines.length === maxLines - 1) {
+			const remaining = current ? [current, ...rawWords.slice(i)].join(' ') : rawWords.slice(i).join(' ');
+			lines.push(truncateAtWord(remaining, maxUnits));
+			return lines;
+		}
+
+		if (visualWidth(word) > maxUnits) {
+			if (current) {
+				lines.push(current);
+				current = '';
+				if (lines.length === maxLines - 1) {
+					const remaining = rawWords.slice(i).join(' ');
+					lines.push(truncateAtWord(remaining, maxUnits));
+					return lines;
+				}
+			}
+
+			const chunks = splitLongToken(word, maxUnits);
+			for (let c = 0; c < chunks.length; c++) {
+				const chunk = chunks[c];
+				if (lines.length === maxLines - 1) {
+					const tailChunks = chunks.slice(c).join('');
+					const tailWords = rawWords.slice(i + 1);
+					const remaining = tailWords.length > 0 ? `${tailChunks} ${tailWords.join(' ')}` : tailChunks;
+					lines.push(truncateAtWord(remaining, maxUnits));
+					return lines;
+				}
+				if (c < chunks.length - 1) {
+					lines.push(chunk);
+				} else {
+					current = chunk;
+				}
+			}
+			continue;
+		}
+
 		const candidate = current ? `${current} ${word}` : word;
-		if (visualWidth(candidate) <= maxUnits || !current) {
+		if (visualWidth(candidate) <= maxUnits) {
 			current = candidate;
 		} else {
 			lines.push(current);
 			current = word;
-			if (lines.length === maxLines - 1) {
-				const remaining = [current, ...words.slice(i + 1)].join(' ');
-				lines.push(truncateAtWord(remaining, maxUnits));
-				return lines;
-			}
 		}
 	}
 
-	if (current) {
+	if (current && lines.length < maxLines) {
 		lines.push(truncateAtWord(current, maxUnits));
 	}
 
@@ -98,7 +152,7 @@ export async function renderOgCardPng({
 	const descStartY = titleStartY + titleLines.length * titleLineHeight + 22;
 	const descLineHeight = 36;
 
-	const rawCategory = category.toUpperCase().slice(0, 28);
+	const rawCategory = truncateAtWord(category.toUpperCase().trim(), 24);
 	const safeCategory = escapeXml(rawCategory);
 	const badgeWidth = Math.max(124, Math.min(380, Math.round(visualWidth(rawCategory) * 11 + 44)));
 	const safeDate = escapeXml(dateLabel);

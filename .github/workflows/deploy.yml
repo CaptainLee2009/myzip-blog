@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-progress: false
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -63,7 +63,7 @@ jobs:
         continue-on-error: true
         run: |
           INDEXNOW_KEY="b7e4c92a1f8d4e60a3c5f192d8b4e701"
-          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+          curl -fsS --connect-timeout 10 --max-time 15 -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
             -d "{
               \"host\": \"blog.my.zip\",

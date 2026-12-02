@@ -35,6 +35,6 @@ Three personas is not a lot. We'd rather ship something real and grow it careful
 
 ## Try it
 
-Find a Ghost in my zip post in your timeline (or visit a zip with one — Philadelphia's 19106, Hannibal's 63401, Seoul's 03045) and look for the Chat button. Say hello.
+Find a Ghost in my zip post in your timeline (or visit a zip with one — [Philadelphia's 19106](https://my.zip/us/19106?s=share&utm_source=blog&utm_medium=story), [Hannibal's 63401](https://my.zip/us/63401?s=share&utm_source=blog&utm_medium=story), [Seoul's 03045](https://my.zip/kr/03045?s=share&utm_source=blog&utm_medium=story)) and look for the Chat button. Say hello.
 
 We'll keep writing about what we build, here.
