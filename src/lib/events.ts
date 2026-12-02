@@ -16,8 +16,13 @@ export interface LiveEventsResult {
 	syncedAt: string;
 }
 
-const API_BASE = 'https://api.my.zip';
+const DEFAULT_API_BASE = 'https://api.my.zip';
 const FETCH_TIMEOUT_MS = 6000;
+
+function getApiBase(): string {
+	const override = typeof process !== 'undefined' ? process.env?.MYZIP_API_BASE?.trim() : '';
+	return (override || DEFAULT_API_BASE).replace(/\/+$/, '');
+}
 
 /**
  * Verified static fallback inventory (from live prod Firestore) so Astro SSG
@@ -107,6 +112,26 @@ const FALLBACK_EVENTS: Record<string, LiveEventItem[]> = {
 			eventTag: 'family',
 			zipCode: '94107',
 		},
+		{
+			id: 'cur_20261212_bottom_of_the_hill_hot_lunch',
+			title: 'KALX Presents: Hot Lunch, Drunk Horse & Hightower',
+			venueName: 'Bottom of the Hill',
+			venueAddress: '1233 17th St, San Francisco, CA 94107',
+			startsAt: '2026-12-13T04:00:00Z',
+			isFree: false,
+			eventTag: 'music',
+			zipCode: '94107',
+		},
+		{
+			id: 'cur_20261213_bottom_of_the_hill_merry_mexmas',
+			title: 'Merry Mex-mas 2026: El Vez & the Centuries, Rip Room & Sid Presley',
+			venueName: 'Bottom of the Hill',
+			venueAddress: '1233 17th St, San Francisco, CA 94107',
+			startsAt: '2026-12-14T04:00:00Z',
+			isFree: false,
+			eventTag: 'music',
+			zipCode: '94107',
+		},
 	],
 	'94102': [
 		{
@@ -173,6 +198,50 @@ const FALLBACK_EVENTS: Record<string, LiveEventItem[]> = {
 			eventTag: 'community',
 			zipCode: '94102',
 		},
+		{
+			id: 'cur_20261207_commons_builders_night',
+			title: 'Builders Night @ The Commons SF',
+			venueName: 'The Commons SF',
+			venueAddress: '550 & 540 Laguna St, San Francisco, CA 94102',
+			startsAt: '2026-12-08T02:30:00Z',
+			endsAt: '2026-12-08T05:00:00Z',
+			isFree: true,
+			eventTag: 'meetup',
+			zipCode: '94102',
+		},
+		{
+			id: 'cur_20261209_sfpl_awake_floating_city_book_club',
+			title: 'One City One Book Club: Susanna Kwan\'s "Awake in the Floating City"',
+			venueName: 'San Francisco Public Library — Main Library',
+			venueAddress: '100 Larkin St, San Francisco, CA 94102',
+			startsAt: '2026-12-10T02:00:00Z',
+			endsAt: '2026-12-10T03:00:00Z',
+			isFree: true,
+			eventTag: 'community',
+			zipCode: '94102',
+		},
+		{
+			id: 'cur_20261209_orpheum_the_outsiders_opening',
+			title: 'The Outsiders (SF Opening Night at the Orpheum)',
+			venueName: 'Orpheum Theatre',
+			venueAddress: '1192 Market St, San Francisco, CA 94102',
+			startsAt: '2026-12-10T03:30:00Z',
+			endsAt: '2026-12-10T06:00:00Z',
+			isFree: false,
+			eventTag: 'community',
+			zipCode: '94102',
+		},
+		{
+			id: 'cur_20261213_sfpl_susanna_kwan_conversation',
+			title: 'Susanna Kwan in Conversation with Becca Prowda (One City One Book)',
+			venueName: 'San Francisco Public Library — Main Library (Koret Auditorium)',
+			venueAddress: '100 Larkin St, San Francisco, CA 94102',
+			startsAt: '2026-12-13T22:00:00Z',
+			endsAt: '2026-12-13T23:30:00Z',
+			isFree: true,
+			eventTag: 'community',
+			zipCode: '94102',
+		},
 	],
 };
 
@@ -224,15 +293,15 @@ export async function fetchUpcomingEvents(zip: string, limit = 8): Promise<LiveE
 	const nowMs = now.getTime();
 	const syncedAt = now.toISOString();
 
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
 	try {
-		const controller = new AbortController();
-		const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-		const url = `${API_BASE}/api/v1/events/upcoming?zipCode=${encodeURIComponent(zip)}&countryCode=us`;
+		const url = `${getApiBase()}/api/v1/events/upcoming?zipCode=${encodeURIComponent(zip)}&countryCode=us`;
 		const res = await fetch(url, {
 			headers: { Accept: 'application/json' },
 			signal: controller.signal,
 		});
-		clearTimeout(timer);
 
 		if (res.ok) {
 			const data = (await res.json()) as RawUpcomingResponse;
@@ -256,9 +325,13 @@ export async function fetchUpcomingEvents(zip: string, limit = 8): Promise<LiveE
 					return { events: normalized, source: 'live', syncedAt };
 				}
 			}
+		} else {
+			await res.body?.cancel().catch(() => {});
 		}
 	} catch {
 		// Fall through to verified static fallback when offline or API unreachable at build time
+	} finally {
+		clearTimeout(timer);
 	}
 
 	const fallbackList = FALLBACK_EVENTS[zip] ?? [];

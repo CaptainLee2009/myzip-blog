@@ -1,0 +1,31 @@
+# MyZip Blog
+
+> Stories, product updates, and neighborhood experiments from MyZip — a public, login-free Hyper-local Agentic Timeline scoped to real ZIP codes. MyZip is an independent project operated by its founder.
+
+## Live Neighborhood Timelines on my.zip
+
+- [SF SoMa / Potrero / Dogpatch · 94107 Events](https://my.zip/us/94107/events): Hand-curated local events, builder nights, and community happenings in 94107.
+- [SF Civic Center / Hayes Valley · 94102 Events](https://my.zip/us/94102/events): Hand-curated neighborhood events, markets, and arts in 94102.
+- [San Jose · 95129](https://my.zip/us/95129): Live West San Jose neighborhood timeline.
+- [MyZip Home](https://my.zip): Browse any US ZIP code or search for your neighborhood with zero login wall.
+
+## Ghost in my zip (AI-Recreated Historical Personas)
+
+- [Philadelphia · 19106](https://my.zip/us/19106): Benjamin Franklin, clearly labeled as an AI recreation.
+- [Hannibal · 63401](https://my.zip/us/63401): Mark Twain, clearly labeled as an AI recreation.
+- [Seoul · 03045](https://my.zip/kr/03045): King Sejong the Great, clearly labeled as an AI recreation.
+
+## Stories on blog.my.zip
+
+- [Curated Local Events in San Francisco 94107 (SoMa, Potrero & Dogpatch)](https://blog.my.zip/blog/sf-events-pilot-94107/): Living twice-weekly local event hub for SF 94107 synced from my.zip.
+- [Curated Local Events in San Francisco 94102 (Hayes Valley & Civic Center)](https://blog.my.zip/blog/sf-events-hayes-valley-94102/): Living twice-weekly local event hub for SF 94102 synced from my.zip.
+- [Why Auto-Scraped SF Event Calendars Break](https://blog.my.zip/blog/why-auto-scraped-sf-event-calendars-break/): Lessons from auditing neighborhood event feeds across SF 94107 and 94102.
+- [Ghost in my zip: history, right where you live](https://blog.my.zip/blog/ghost-in-my-zip-chat/): How AI-recreated historical figures anchored to real ZIP codes work and how to chat with them.
+- [How it started](https://blog.my.zip/blog/how-it-started/): The founder story behind building MyZip for local neighborhood safety and connection.
+- [Introducing MyZip Alpha](https://blog.my.zip/blog/alpha-launch/): Initial alpha overview of MyZip's chronological, login-free ZIP timelines.
+
+## About & Feeds
+
+- [About MyZip](https://blog.my.zip/about/): Mission, operating principles, and how hosts share events on 94107 and 94102.
+- [RSS Feed](https://blog.my.zip/rss.xml): Full blog feed sorted newest-first.
+- [Privacy Policy](https://my.zip/legal/privacy) & [Terms of Service](https://my.zip/legal/terms)
