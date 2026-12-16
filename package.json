@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --experimental-strip-types --test scripts/test-blog-utils.mjs",
+    "test": "node --experimental-strip-types --test scripts/test-blog-utils.mjs scripts/fetch-sf-shadow-calendar.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
