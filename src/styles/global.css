@@ -157,6 +157,77 @@ hr {
 	margin: 2rem 0;
 }
 
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1.5rem 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	display: block;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.prose th,
+.prose td {
+	padding: 0.65rem 0.8rem;
+	text-align: left;
+	border-bottom: 1px solid var(--border);
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--ink);
+	font-weight: 700;
+	background: var(--surface);
+	white-space: nowrap;
+}
+
+.prose td {
+	color: var(--ink-muted);
+}
+
+.prose figure.data-chart {
+	margin: 1.75rem 0 2rem;
+	padding: 0.85rem;
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--border);
+	background: var(--surface);
+	box-shadow: var(--shadow-sm);
+}
+
+.prose figure.data-chart img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border);
+	background: #ffffff;
+}
+
+.prose figure.data-chart figcaption {
+	margin-top: 0.7rem;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	color: var(--ink-subtle);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+/* Keep embedded LiveEventsStrip cards aligned when placed inside .prose MDX */
+main .prose .live-events-strip ul.event-cards {
+	padding-left: 0;
+	margin: 0 0 1.25rem;
+	list-style: none;
+}
+
+main .prose .live-events-strip ul.event-cards > li {
+	margin-bottom: 0;
+}
+
 .badge {
 	display: inline-flex;
 	align-items: center;

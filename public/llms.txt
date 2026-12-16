@@ -18,6 +18,7 @@
 
 ## Stories on blog.my.zip
 
+- [The Shadow Calendar of 94107 & 94102](https://blog.my.zip/blog/shadow-calendar-94107-94102/): Reproducible DataSF join + 34-event audit showing why city permit tables and Luma each miss >70% of real SF neighborhood life.
 - [Curated Local Events in San Francisco 94107 (SoMa, Potrero & Dogpatch)](https://blog.my.zip/blog/sf-events-pilot-94107/): Living twice-weekly local event hub for SF 94107 synced from my.zip.
 - [Curated Local Events in San Francisco 94102 (Hayes Valley & Civic Center)](https://blog.my.zip/blog/sf-events-hayes-valley-94102/): Living twice-weekly local event hub for SF 94102 synced from my.zip.
 - [Why Auto-Scraped SF Event Calendars Break](https://blog.my.zip/blog/why-auto-scraped-sf-event-calendars-break/): Lessons from auditing neighborhood event feeds across SF 94107 and 94102.

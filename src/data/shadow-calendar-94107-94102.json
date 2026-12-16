@@ -1,0 +1,1553 @@
+{
+  "generatedAt": "2026-12-16T04:06:29.049Z",
+  "datasets": {
+    "entertainmentPermits": {
+      "id": "86e8-rfem",
+      "url": "https://data.sf.gov/d/86e8-rfem",
+      "citywideRowCount": 736,
+      "dataAsOf": "2026-12-15T08:05:50.625"
+    },
+    "streetClosures": {
+      "id": "8x25-yybr",
+      "url": "https://data.sf.gov/d/8x25-yybr",
+      "citywideRowCount": 3282,
+      "dataAsOf": "2026-12-15T00:02:46.000"
+    },
+    "registeredBusinesses": {
+      "id": "g8m3-pdis",
+      "url": "https://data.sf.gov/d/g8m3-pdis",
+      "queriedZipRowCount": 71303,
+      "dataAsOf": "2026-12-15T00:00:00.000"
+    },
+    "neighborhoodZipCrosswalk": {
+      "id": "jc98-7xvv",
+      "url": "https://data.sf.gov/d/jc98-7xvv",
+      "citywideRowCount": 152,
+      "dataAsOf": "2023-06-20T20:51:51.000Z"
+    }
+  },
+  "crosswalk": {
+    "zip94107Neighborhoods": [
+      "Bayview Hunters Point",
+      "Financial District/South Beach",
+      "Mission",
+      "Mission Bay",
+      "Potrero Hill",
+      "South of Market"
+    ],
+    "zip94102Neighborhoods": [
+      "Financial District/South Beach",
+      "Hayes Valley",
+      "Mission",
+      "Nob Hill",
+      "South of Market",
+      "Tenderloin",
+      "Western Addition"
+    ],
+    "neighborhoodsSpanningMultipleZips": {
+      "Mission Bay": [
+        "94103",
+        "94105",
+        "94107",
+        "94158"
+      ],
+      "Potrero Hill": [
+        "94103",
+        "94107",
+        "94110",
+        "94124",
+        "94158"
+      ],
+      "Hayes Valley": [
+        "94102",
+        "94103",
+        "94114",
+        "94117"
+      ],
+      "South of Market": [
+        "94102",
+        "94103",
+        "94105",
+        "94107",
+        "94108"
+      ]
+    },
+    "permitLabelLeakage": {
+      "missionBayAnalysisLabelByActualZip": {
+        "94103": 1,
+        "94107": 8,
+        "94158": 8
+      },
+      "hayesValleyAnalysisLabelByActualZip": {
+        "94102": 15,
+        "94103": 1,
+        "94117": 11
+      }
+    }
+  },
+  "zip94107": {
+    "businesses": {
+      "totalActive": 7070,
+      "openedSince2024": 1987,
+      "techOpenedSince2024": 262,
+      "northActive": 4631,
+      "southActive": 2393,
+      "northTechSince2024": 162,
+      "southTechSince2024": 100,
+      "byNeighborhood": {
+        "South of Market": 2620,
+        "Financial District/South Beach": 1089,
+        "Mission Bay": 1010,
+        "Unassigned": 66,
+        "Potrero Hill": 2046,
+        "Bayview Hunters Point": 218,
+        "Mission": 7,
+        "Marina": 1,
+        "Outer Mission": 1,
+        "Hayes Valley": 1,
+        "Treasure Island": 2,
+        "Tenderloin": 1,
+        "Pacific Heights": 1,
+        "Russian Hill": 2,
+        "Western Addition": 2,
+        "Haight Ashbury": 1,
+        "Noe Valley": 1,
+        "Lone Mountain/USF": 1
+      }
+    },
+    "entertainmentPermits": {
+      "total": 34,
+      "north": 20,
+      "south": 14,
+      "sampleNorth": [
+        "Spin San Francisco (690 FOLSOM ST)",
+        "District (216 TOWNSEND ST)",
+        "Victory Hall & Parlor (360 RITCH ST)",
+        "SF Giants/Oracle Park (24 WILLIE MAYS PLAZA)",
+        "Hotel Via (138 KING ST)",
+        "CITY NIGHTS (715 HARRISON ST)",
+        "Alchemist and Woodbury (685 3RD ST)",
+        "MoMo's (760 2ND ST)"
+      ],
+      "sampleSouth": [
+        "Blooms Saloon (1318 18TH ST)",
+        "Danzhaus (1275 CONNECTICUT ST)",
+        "Slovenian Hall (2101 MARIPOSA ST)",
+        "Mochica (1469 18TH ST)",
+        "The Pearl (601 19TH ST)",
+        "Connecticut Yankee (100 CONNECTICUT ST)",
+        "Harmonic Brewing (1050 26TH ST)",
+        "The Sea Star (2289 3RD ST)"
+      ],
+      "records": [
+        {
+          "permitNumber": "076",
+          "dbaName": "Blooms Saloon",
+          "streetAddress": "1318 18TH ST",
+          "activeLicenses": "BP",
+          "licenseType": "Billiard or Pool Tables",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1001",
+          "dbaName": "Danzhaus",
+          "streetAddress": "1275 CONNECTICUT ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "Bayview Hunters Point",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1170",
+          "dbaName": "Slovenian Hall",
+          "streetAddress": "2101 MARIPOSA ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1288",
+          "dbaName": "Mochica",
+          "streetAddress": "1469 18TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1343",
+          "dbaName": "The Pearl",
+          "streetAddress": "601 19TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1358",
+          "dbaName": "Connecticut Yankee",
+          "streetAddress": "100 CONNECTICUT ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1378",
+          "dbaName": "Spin San Francisco",
+          "streetAddress": "690 FOLSOM ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1387",
+          "dbaName": "Harmonic Brewing",
+          "streetAddress": "1050 26TH ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Bayview Hunters Point",
+          "zip": "94107",
+          "resolutionMethod": "spatial_knn",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1389",
+          "dbaName": "The Sea Star",
+          "streetAddress": "2289 3RD ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1438",
+          "dbaName": "District",
+          "streetAddress": "216 TOWNSEND ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1450",
+          "dbaName": "Victory Hall & Parlor",
+          "streetAddress": "360 RITCH ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1453",
+          "dbaName": "SF Giants/Oracle Park",
+          "streetAddress": "24 WILLIE MAYS PLAZA",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "",
+          "zip": "94107",
+          "resolutionMethod": "ban_unique",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1479",
+          "dbaName": "Minnesota Street Project",
+          "streetAddress": "1275 MINNESOTA ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1482",
+          "dbaName": "Hotel Via",
+          "streetAddress": "138 KING ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1490",
+          "dbaName": "Monte Cristo Club",
+          "streetAddress": "136 MISSOURI ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1503",
+          "dbaName": "CITY NIGHTS",
+          "streetAddress": "715 HARRISON ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1519",
+          "dbaName": "Alchemist and Woodbury",
+          "streetAddress": "685 3RD ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "152",
+          "dbaName": "Bottom of the Hill",
+          "streetAddress": "1233 17TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1551",
+          "dbaName": "MoMo's",
+          "streetAddress": "760 2ND ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1627",
+          "dbaName": "Kaiyo Rooftop and Bar",
+          "streetAddress": "701 3RD ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1632",
+          "dbaName": "Thriller Social Club",
+          "streetAddress": "508 4TH ST",
+          "activeLicenses": "MAD",
+          "licenseType": "Mechanical Amusement Device",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1636",
+          "dbaName": "Underdogs Cantina",
+          "streetAddress": "128 KING ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1637",
+          "dbaName": "Aura Restaurant & Bar",
+          "streetAddress": "2368 3RD ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1654",
+          "dbaName": "Candlestick Park Bar",
+          "streetAddress": "747 3RD ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1723",
+          "dbaName": "LUCKY STRIKE LANES",
+          "streetAddress": "200 KING ST",
+          "activeLicenses": "POE, BP, MAD",
+          "licenseType": "Place of Entertainment, Billiard or Pool Tables, Mechanical Amusement Device",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1807",
+          "dbaName": "SF BEVERAGE & DISTILLING CO",
+          "streetAddress": "100 HOOPER ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1902",
+          "dbaName": "MOVIDA",
+          "streetAddress": "555 2ND ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1906",
+          "dbaName": "GOLDEN EYE SOCIAL",
+          "streetAddress": "311 3RD ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "1911",
+          "dbaName": "ELEVATION SKY PARK SF",
+          "streetAddress": "1070 MARYLAND ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Potrero Hill",
+          "zip": "94107",
+          "resolutionMethod": "ban+point",
+          "zone94107": "south"
+        },
+        {
+          "permitNumber": "1945",
+          "dbaName": "THRILLER SOCIAL CLUB",
+          "streetAddress": "508 4TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "310",
+          "dbaName": "21st Amendment Brewery Café, LLC",
+          "streetAddress": "563 2ND ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "744",
+          "dbaName": "The Grand",
+          "streetAddress": "520 4TH ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "771",
+          "dbaName": "Hotel Utah Saloon",
+          "streetAddress": "500 4TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "north"
+        },
+        {
+          "permitNumber": "884",
+          "dbaName": "Thee Parkside",
+          "streetAddress": "1600 17TH ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Mission Bay",
+          "zip": "94107",
+          "resolutionMethod": "ban+address",
+          "zone94107": "south"
+        }
+      ]
+    },
+    "streetClosures": {
+      "totalSegments": 28,
+      "distinctCases": 7,
+      "specialEventCases": 6,
+      "sharedSpacesCases": 0,
+      "byType": {
+        "Special Event": 6,
+        "Special Traffic Permit": 1
+      },
+      "byStatus": {
+        "Application In Review": 2,
+        "Permitted": 4,
+        "Submitted": 1
+      },
+      "notableCases": [
+        {
+          "caseNum": "1618061",
+          "caseName": "Dogpatch Winter Market 2026",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "22ND ST",
+          "locDesc": "22ND ST between 03RD ST and ILLINOIS ST",
+          "startDate": "2026-12-12",
+          "endDate": "2026-12-12",
+          "segmentCount": 1,
+          "zone94107": "south"
+        },
+        {
+          "caseNum": "1643878",
+          "caseName": "Folsom Streetscape Project Ribbon Cutting",
+          "type": "Special Event",
+          "status": "Submitted",
+          "street": "MABINI ST",
+          "locDesc": "MABINI ST between FOLSOM ST and BONIFACIO ST",
+          "startDate": "2026-12-12",
+          "endDate": "2026-12-12",
+          "segmentCount": 1,
+          "zone94107": "north"
+        },
+        {
+          "caseNum": "1613184",
+          "caseName": "Block Party - De Haro Street Holiday",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "DE HARO ST",
+          "locDesc": "DE HARO ST between 23RD ST and 24TH ST",
+          "startDate": "2026-12-19",
+          "endDate": "2026-12-19",
+          "segmentCount": 1,
+          "zone94107": "south"
+        },
+        {
+          "caseNum": "1652687",
+          "caseName": "Pier 80 NYE - 2027",
+          "type": "Special Event",
+          "status": "Application In Review",
+          "street": "25TH ST",
+          "locDesc": "25TH ST between 03RD ST and 25TH ST",
+          "startDate": "2026-12-31",
+          "endDate": "2027-01-03",
+          "segmentCount": 19,
+          "zone94107": "south"
+        },
+        {
+          "caseNum": "1625573",
+          "caseName": "Bring Your Own Big Wheel 2027",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "VERMONT ST",
+          "locDesc": "VERMONT ST between 20TH ST and 22ND ST",
+          "startDate": "2027-03-28",
+          "endDate": "2027-03-28",
+          "segmentCount": 4,
+          "zone94107": "south"
+        },
+        {
+          "caseNum": "1647614",
+          "caseName": "Recology Weekend Cleanup 2027",
+          "type": "Special Event",
+          "status": "Application In Review",
+          "street": "TENNESSEE ST",
+          "locDesc": "TENNESSEE ST between 24TH ST and 23RD ST",
+          "startDate": "2027-07-31",
+          "endDate": "2027-07-31",
+          "segmentCount": 1,
+          "zone94107": "south"
+        }
+      ]
+    },
+    "audit": {
+      "totalEvents": 14,
+      "northEvents": 6,
+      "southEvents": 8,
+      "northTechEvents": 6,
+      "southOffLumaEvents": 8,
+      "activeDecInPersonLumaHostsTotal": 4,
+      "activeDecInPersonLumaHostsNorth": 4,
+      "activeDecInPersonLumaHostsSouth": 0
+    }
+  },
+  "zip94102": {
+    "businesses": {
+      "totalActive": 4892,
+      "openedSince2024": 1432,
+      "techOpenedSince2024": 52,
+      "byNeighborhood": {
+        "Tenderloin": 2060,
+        "Financial District/South Beach": 430,
+        "Hayes Valley": 1509,
+        "Western Addition": 233,
+        "Nob Hill": 444,
+        "Marina": 4,
+        "Unassigned": 142,
+        "South of Market": 25,
+        "Pacific Heights": 3,
+        "Outer Richmond": 2,
+        "Mission": 11,
+        "Haight Ashbury": 2,
+        "Excelsior": 1,
+        "Russian Hill": 3,
+        "Castro/Upper Market": 10,
+        "Mission Bay": 2,
+        "Bernal Heights": 2,
+        "West of Twin Peaks": 1,
+        "Lakeshore": 2,
+        "Bayview Hunters Point": 1,
+        "North Beach": 2,
+        "Inner Richmond": 2,
+        "Inner Sunset": 1
+      }
+    },
+    "entertainmentPermits": {
+      "total": 73,
+      "byLicenseCode": {
+        "POE": 35,
+        "EHP": 10,
+        "LLP": 24,
+        "FPAS": 3,
+        "MAD": 1
+      },
+      "sampleVenues": [
+        "Marine Memorial Auditorium (609 SUTTER ST)",
+        "ZUNI CAFE (1658 MARKET ST)",
+        "Jack in the Box (400 GEARY ST)",
+        "Aunt Charlie's Lounge (133 TURK ST)",
+        "King of Thai (184 OFARRELL ST)",
+        "Sam's Cable Car Lounge (222 POWELL ST)",
+        "Golden Gate Grill (449 POWELL ST)",
+        "SF Jazz (201 FRANKLIN ST)",
+        "Center for New Music San Francisco (55 TAYLOR ST)",
+        "620 Jones (620 JONES ST)"
+      ],
+      "records": [
+        {
+          "permitNumber": "082",
+          "dbaName": "Marine Memorial Auditorium",
+          "streetAddress": "609 SUTTER ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "091",
+          "dbaName": "ZUNI CAFE",
+          "streetAddress": "1658 MARKET ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1081",
+          "dbaName": "Jack in the Box",
+          "streetAddress": "400 GEARY ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1107",
+          "dbaName": "Aunt Charlie's Lounge",
+          "streetAddress": "133 TURK ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1118",
+          "dbaName": "King of Thai",
+          "streetAddress": "184 OFARRELL ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94102",
+          "resolutionMethod": "spatial_knn"
+        },
+        {
+          "permitNumber": "1130",
+          "dbaName": "Sam's Cable Car Lounge",
+          "streetAddress": "222 POWELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1140",
+          "dbaName": "Golden Gate Grill",
+          "streetAddress": "449 POWELL ST",
+          "activeLicenses": "LLP, MAD",
+          "licenseType": "Limited Live Performance, Mechanical Amusement Device",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1151",
+          "dbaName": "SF Jazz",
+          "streetAddress": "201 FRANKLIN ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1155",
+          "dbaName": "Center for New Music San Francisco",
+          "streetAddress": "55 TAYLOR ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "address"
+        },
+        {
+          "permitNumber": "1172",
+          "dbaName": "620 Jones",
+          "streetAddress": "620 JONES ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1185",
+          "dbaName": "Milan Pizza",
+          "streetAddress": "606 GEARY ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1188",
+          "dbaName": "Hotel Nikko",
+          "streetAddress": "222 MASON ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1189",
+          "dbaName": "Brenda's French Soul Food",
+          "streetAddress": "652 POLK ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+point"
+        },
+        {
+          "permitNumber": "1193",
+          "dbaName": "Lori's Diner",
+          "streetAddress": "500 SUTTER ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1238",
+          "dbaName": "Cocobang",
+          "streetAddress": "550 TAYLOR ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1251",
+          "dbaName": "Bartlett Hall",
+          "streetAddress": "240 OFARRELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1262",
+          "dbaName": "John's Grill",
+          "streetAddress": "63 ELLIS ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1279",
+          "dbaName": "Proxy",
+          "streetAddress": "432 OCTAVIA ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1302",
+          "dbaName": "Ryoko's Japanese Restaurant",
+          "streetAddress": "619 TAYLOR ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1303",
+          "dbaName": "Chancellor Hotel",
+          "streetAddress": "433 POWELL ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1312",
+          "dbaName": "A.C.T. Strand",
+          "streetAddress": "1127 MARKET ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "South of Market",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1321",
+          "dbaName": "Mr. Tipple's/Cadence",
+          "streetAddress": "39 FELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1328",
+          "dbaName": "Puccini & Pinetti",
+          "streetAddress": "129 ELLIS ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1333",
+          "dbaName": "Zingari Ristorante",
+          "streetAddress": "501 POST ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1342",
+          "dbaName": "Tenderloin Museum",
+          "streetAddress": "398 EDDY ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "137",
+          "dbaName": "SF LSBN GAY BSXL TRNGDR COM CT",
+          "streetAddress": "1800 MARKET ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1397",
+          "dbaName": "AT&T 1 Powell",
+          "streetAddress": "1 POWELL ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1405",
+          "dbaName": "The Halal Guys",
+          "streetAddress": "340 OFARRELL ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "spatial_knn"
+        },
+        {
+          "permitNumber": "1424",
+          "dbaName": "August Hall & Fifth Arrow",
+          "streetAddress": "430 MASON ST",
+          "activeLicenses": "POE, MAD, EHP",
+          "licenseType": "Place of Entertainment, Mechanical Amusement Device, Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "spatial_knn"
+        },
+        {
+          "permitNumber": "1428",
+          "dbaName": "Pandora Karaoke",
+          "streetAddress": "50 MASON ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1440",
+          "dbaName": "Zombie Village",
+          "streetAddress": "441 JONES ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1461",
+          "dbaName": "San Francisco Proper Hotel",
+          "streetAddress": "1100 MARKET ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1495",
+          "dbaName": "Biscuits and Blues",
+          "streetAddress": "401 MASON ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1533",
+          "dbaName": "The Hibernia",
+          "streetAddress": "1 JONES ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1539",
+          "dbaName": "MERCURY CAFE",
+          "streetAddress": "201 OCTAVIA ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1603",
+          "dbaName": "La Cocina Municipal Marketplace",
+          "streetAddress": "101 HYDE ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1604",
+          "dbaName": "The Clift Royal Sonesta Hotel",
+          "streetAddress": "495 GEARY ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1611",
+          "dbaName": "The Record Store",
+          "streetAddress": "177 EDDY ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1617",
+          "dbaName": "Persona",
+          "streetAddress": "685 SUTTER ST",
+          "activeLicenses": "POE, BP",
+          "licenseType": "Place of Entertainment, Billiard or Pool Tables",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1662",
+          "dbaName": "Moe Greens",
+          "streetAddress": "1276 MARKET ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1672",
+          "dbaName": "Intersection for the Arts",
+          "streetAddress": "1446 MARKET ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1686",
+          "dbaName": "FIG & THISTLE",
+          "streetAddress": "429 GOUGH ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1696",
+          "dbaName": "PASHA MEDITERRANEAN",
+          "streetAddress": "673 GEARY ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1734",
+          "dbaName": "ONE65",
+          "streetAddress": "165 OFARRELL ST",
+          "activeLicenses": "FPAS",
+          "licenseType": "Fixed Place Amplified Sound",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94102",
+          "resolutionMethod": "ban+point"
+        },
+        {
+          "permitNumber": "1741",
+          "dbaName": "BIERGARTEN",
+          "streetAddress": "424 OCTAVIA ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1751",
+          "dbaName": "HINODEYA RAMEN UNION SQUARE",
+          "streetAddress": "219 OFARRELL ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1774",
+          "dbaName": "THE PARTHENON",
+          "streetAddress": "582 SUTTER ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Nob Hill",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1795",
+          "dbaName": "THE FUNCTION",
+          "streetAddress": "1414 MARKET ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1796",
+          "dbaName": "BEACON GRAND",
+          "streetAddress": "450 POWELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Financial District/South Beach",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1813",
+          "dbaName": "A MANO",
+          "streetAddress": "450 HAYES ST",
+          "activeLicenses": "FPAS",
+          "licenseType": "Fixed Place Amplified Sound",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1837",
+          "dbaName": "Phonobar",
+          "streetAddress": "370 GROVE ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1844",
+          "dbaName": "BODEGA SF & THE FELIX",
+          "streetAddress": "138 MASON ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1848",
+          "dbaName": "Afterwork Bar / 409 GOUGH STREET, LLC",
+          "streetAddress": "409 GOUGH ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1850",
+          "dbaName": "MASTRO'S",
+          "streetAddress": "399 GEARY ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1872",
+          "dbaName": "ANINA",
+          "streetAddress": "482 HAYES ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1873",
+          "dbaName": "BRASS TACKS",
+          "streetAddress": "488 HAYES ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "",
+          "zip": "94102",
+          "resolutionMethod": "ban_unique"
+        },
+        {
+          "permitNumber": "1916",
+          "dbaName": "620 JONES",
+          "streetAddress": "620 JONES ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1922",
+          "dbaName": "RT BISTRO",
+          "streetAddress": "205 OAK ST",
+          "activeLicenses": "FPAS",
+          "licenseType": "Fixed Place Amplified Sound",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1934",
+          "dbaName": "BIG APPLE PIZZA N GRILL",
+          "streetAddress": "127 EDDY ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "1952",
+          "dbaName": "The Intersection of Art & Technology (TIAT)",
+          "streetAddress": "151 POWELL ST",
+          "activeLicenses": "LLP",
+          "licenseType": "Limited Live Performance",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "201",
+          "dbaName": "RICKSHAW STOP",
+          "streetAddress": "155 FELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "243",
+          "dbaName": "Johnny Foley's Irish House",
+          "streetAddress": "243 OFARRELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "271",
+          "dbaName": "New Delhi Restaurant",
+          "streetAddress": "160 ELLIS ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "312",
+          "dbaName": "Pinecrest Restaurant",
+          "streetAddress": "401 GEARY ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "398",
+          "dbaName": "Allstars Café",
+          "streetAddress": "1500 MARKET ST",
+          "activeLicenses": "EHP",
+          "licenseType": "Extended Hours Premises",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "412",
+          "dbaName": "Cinnabar",
+          "streetAddress": "397 ELLIS ST",
+          "activeLicenses": "MAD, BP",
+          "licenseType": "Mechanical Amusement Device, Billiard or Pool Tables",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "471",
+          "dbaName": "SF Conservatory of Music",
+          "streetAddress": "50 OAK ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Hayes Valley",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "582",
+          "dbaName": "Hilton San Francisco",
+          "streetAddress": "333 OFARRELL ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "address"
+        },
+        {
+          "permitNumber": "655",
+          "dbaName": "Westin St. Francis Hotel-\"Master Ballroom\"",
+          "streetAddress": "335 POWELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "706",
+          "dbaName": "Swig",
+          "streetAddress": "561 GEARY ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "948",
+          "dbaName": "Marrakech Restaurant",
+          "streetAddress": "419 OFARRELL ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "954",
+          "dbaName": "The Warfield Theatre",
+          "streetAddress": "982 MARKET ST",
+          "activeLicenses": "POE, EHP",
+          "licenseType": "Place of Entertainment, Extended Hours Premises",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        },
+        {
+          "permitNumber": "999",
+          "dbaName": "Union Square Sports Bar",
+          "streetAddress": "115 MASON ST",
+          "activeLicenses": "POE",
+          "licenseType": "Place of Entertainment",
+          "analysisNeighborhood": "Tenderloin",
+          "zip": "94102",
+          "resolutionMethod": "ban+address"
+        }
+      ]
+    },
+    "streetClosures": {
+      "totalSegments": 257,
+      "distinctCases": 12,
+      "specialEventCases": 4,
+      "sharedSpacesCases": 6,
+      "byType": {
+        "Special Traffic Permit": 2,
+        "Special Event": 4,
+        "Roadway Shared Spaces": 6
+      },
+      "byStatus": {
+        "Permitted": 8,
+        "Application In Review": 4
+      },
+      "notableCases": [
+        {
+          "caseNum": "1573655",
+          "caseName": "Hayes St - HVNA 2027",
+          "type": "Roadway Shared Spaces",
+          "status": "Application In Review",
+          "street": "HAYES ST",
+          "locDesc": "HAYES ST between GOUGH ST and OCTAVIA ST",
+          "startDate": "2026-12-04",
+          "endDate": "2027-11-27",
+          "segmentCount": 1
+        },
+        {
+          "caseNum": "1493851",
+          "caseName": "Hayes Valley Farmers Market",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "HAYES ST",
+          "locDesc": "HAYES ST between OCTAVIA ST and GOUGH ST",
+          "startDate": "2026-12-05",
+          "endDate": "2026-12-05",
+          "segmentCount": 27
+        },
+        {
+          "caseNum": "1389402",
+          "caseName": "Third Thursdays On Ellis 2026",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "ELLIS ST",
+          "locDesc": "ELLIS ST between POWELL ST and STOCKTON ST",
+          "startDate": "2026-12-17",
+          "endDate": "2026-12-17",
+          "segmentCount": 1
+        },
+        {
+          "caseNum": "1636586",
+          "caseName": "Dante's New Years Eve Gala",
+          "type": "Special Event",
+          "status": "Permitted",
+          "street": "JONES ST",
+          "locDesc": "JONES ST between GOLDEN GATE AVE and MCALLISTER ST",
+          "startDate": "2026-12-28",
+          "endDate": "2027-01-01",
+          "segmentCount": 2
+        },
+        {
+          "caseNum": "1651353",
+          "caseName": "BGCA - Signal Opening Match",
+          "type": "Special Event",
+          "status": "Application In Review",
+          "street": "GROVE ST",
+          "locDesc": "GROVE ST between LARKIN ST and POLK ST",
+          "startDate": "2027-01-10",
+          "endDate": "2027-01-10",
+          "segmentCount": 1
+        }
+      ]
+    },
+    "audit": {
+      "totalEvents": 20,
+      "layers": {
+        "permittedStreetAndNightlife": 5,
+        "civicAndCulturalAnchors": 10,
+        "grassrootsIndoorSalons": 5
+      },
+      "recurringLumaHosts": 4,
+      "offLumaAnchorVenues": 3
+    }
+  },
+  "overallAudit": {
+    "window": "2026-11-28 to 2026-12-14",
+    "totalEvents": 34,
+    "totalAnchorVenues": 16,
+    "recurringLumaHosts": 9,
+    "dualPublisherHosts": 6,
+    "lumaOnlyHosts": 3,
+    "offLumaCulturalCivicAnchors": 7,
+    "boundaryTrapsCount": 7,
+    "eventsOnLuma": 8,
+    "eventsInCityPermits": 10,
+    "eventsInNeither": 16,
+    "missedIfOnlyCityPermitsPct": 71,
+    "missedIfOnlyLumaPct": 76
+  },
+  "boundaryTraps": [
+    {
+      "venue": "UCSF Genentech Hall",
+      "address": "600 16th St",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94158",
+      "whyItTrapsScrapers": "Mission Bay neighborhood label spans both 94107 and 94158"
+    },
+    {
+      "venue": "Frontier Tower",
+      "address": "995 Market St",
+      "commonlyMisfiledAs": "94102",
+      "actualZip": "94103",
+      "whyItTrapsScrapers": "South side of Market St near 6th sits in 94103, across the street from 94102"
+    },
+    {
+      "venue": "AWS Builder Loft",
+      "address": "525 Market St",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94105",
+      "whyItTrapsScrapers": "Tagged generically as SoMa / Downtown AI events"
+    },
+    {
+      "venue": "PlanetScale / SF Database Meetup",
+      "address": "108 Natoma St",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94105",
+      "whyItTrapsScrapers": "South of Market label spans 5 ZIP codes (94102/94103/94105/94107/94108)"
+    },
+    {
+      "venue": "888 Brannan St / 650 Townsend St",
+      "address": "888 Brannan St & 650 Townsend St",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94103",
+      "whyItTrapsScrapers": "Same Brannan/Townsend AI corridor crosses the 7th/8th St ZIP cutoff into 94103"
+    },
+    {
+      "venue": "Studio 45",
+      "address": "45 29th St",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94110",
+      "whyItTrapsScrapers": "Hardware/maker community often grouped with Dogpatch/Potrero"
+    },
+    {
+      "venue": "Exploratorium (LangChain Dec 8)",
+      "address": "Pier 15, Embarcadero",
+      "commonlyMisfiledAs": "94107",
+      "actualZip": "94111",
+      "whyItTrapsScrapers": "Waterfront tech events bundled into broad SoMa/Embarcadero scrapes"
+    }
+  ]
+}

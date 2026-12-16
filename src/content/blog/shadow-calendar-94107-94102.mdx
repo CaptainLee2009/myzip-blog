@@ -1,0 +1,169 @@
+---
+title: 'The Shadow Calendar of 94107 & 94102'
+description: 'We matched 34 verified events in SF 94107 and 94102 against four live DataSF datasets. City permits missed 71% of them. Luma missed 76%.'
+pubDate: '2026-12-05'
+updatedDate: '2026-12-15'
+heroImage: '../../assets/neighborhood.jpg'
+category: 'SF Data Essay'
+ctaZip: '94107'
+---
+
+import LiveEventsStrip from '../../components/LiveEventsStrip.astro';
+import snapshot from '../../data/shadow-calendar-94107-94102.json';
+
+When we started putting together weekly neighborhood event boards for San Francisco `94107` and `94102`, we expected two sources to cover most of what was going on: city permit tables on [DataSF](https://data.sf.gov) and invite platforms like Luma.
+
+They didn't come close.
+
+Between November 28 and December 14, 2026, we verified **{snapshot.overallAudit.totalEvents} live events** across **{snapshot.overallAudit.totalAnchorVenues} recurring venues** in `94107` (SoMa, South Park, Potrero Hill, Dogpatch) and `94102` (Hayes Valley, Civic Center, Union Square West), then matched them against four live DataSF datasets pulled on **{snapshot.generatedAt.slice(0, 10)}**.
+
+Here is what dropped out:
+
+- City permits missed **{snapshot.overallAudit.missedIfOnlyCityPermitsPct}%** ({snapshot.overallAudit.totalEvents - snapshot.overallAudit.eventsInCityPermits} of {snapshot.overallAudit.totalEvents}) of the events.
+- Luma missed **{snapshot.overallAudit.missedIfOnlyLumaPct}%** ({snapshot.overallAudit.totalEvents - snapshot.overallAudit.eventsOnLuma} of {snapshot.overallAudit.totalEvents}).
+- **{snapshot.overallAudit.eventsInNeither} of {snapshot.overallAudit.totalEvents}** appeared in neither: library programs, museum evenings, community workshops, and local theater.
+
+---
+
+## 1. 94107 is two calendars split by 16th Street
+
+In DataSF Treasurer records (`g8m3-pdis`), `94107` has **{snapshot.zip94107.businesses.totalActive.toLocaleString('en-US')} active businesses**, including **{snapshot.zip94107.businesses.openedSince2024.toLocaleString('en-US')} opened since January 2024** and **{snapshot.zip94107.businesses.techOpenedSince2024} new tech registrations** (NAICS `5415`, `5112`, `5182`, `5132`, `5417`). That is over 5× the {snapshot.zip94102.businesses.techOpenedSince2024} in `94102`.
+
+Draw a line along **16th Street**, though, and the ZIP splits cleanly in half.
+
+<figure class="data-chart">
+	<img
+		src="/charts/shadow-calendar-94107-split.png"
+		alt={`Horizontal split comparison chart of North 94107 (SoMa and South Park) versus South 94107 (Potrero Hill and Dogpatch): ${snapshot.zip94107.businesses.northTechSince2024} vs ${snapshot.zip94107.businesses.southTechSince2024} new tech businesses since 2024, ${snapshot.zip94107.entertainmentPermits.north} vs ${snapshot.zip94107.entertainmentPermits.south} active entertainment permits, ${snapshot.zip94107.audit.activeDecInPersonLumaHostsNorth} vs ${snapshot.zip94107.audit.activeDecInPersonLumaHostsSouth} active December in-person Luma hosts, and ${snapshot.zip94107.audit.northEvents} vs ${snapshot.zip94107.audit.southEvents} curated neighborhood events.`}
+		width="1200"
+		height="630"
+		loading="eager"
+	/>
+	<figcaption>
+		<span>
+			<strong>Figure 1.</strong> North vs. South <code>94107</code> across 16th Street (live DataSF pull {snapshot.generatedAt.slice(0, 10)} + Nov 28–Dec 14 MyZip audit).
+		</span>
+		<span>
+			Download:{' '}
+			<a href="/charts/shadow-calendar-94107-split.png" download>
+				PNG (1200×630)
+			</a>{' '}
+			·{' '}
+			<a href="/charts/shadow-calendar-94107-split.svg" download>
+				SVG
+			</a>
+		</span>
+	</figcaption>
+</figure>
+
+North of 16th (SoMa and South Park) holds **{snapshot.zip94107.businesses.northTechSince2024} of {snapshot.zip94107.businesses.techOpenedSince2024}** new tech firms, **{snapshot.zip94107.entertainmentPermits.north} of {snapshot.zip94107.entertainmentPermits.total}** active entertainment permit rows (33 distinct venues across `94107`), and all **{snapshot.zip94107.audit.activeDecInPersonLumaHostsNorth} of {snapshot.zip94107.audit.activeDecInPersonLumaHostsTotal}** active December in-person Luma hosts (South Park Commons, European Startup Embassy, 625 2nd St Loft, Slash Financial). Every audited North event (6 of 6) was a tech or AI night within a ten-minute walk of 4th & King Caltrain.
+
+South of 16th (Potrero Hill and Dogpatch) has **{snapshot.zip94107.entertainmentPermits.south}** active entertainment permits (including Bottom of the Hill, Minnesota Street Project, Thee Parkside, The Pearl, Slovenian Hall, and The Sea Star) plus street closures like Dogpatch Winter Market (`case_num 1618061`). All **{snapshot.zip94107.audit.southOffLumaEvents} of {snapshot.zip94107.audit.southEvents}** audited South events ran off-Luma on venue sites, Eventbrite, or DICE.
+
+> **Note on 2026 NAICS counts:** After San Francisco's July 6, 2026 Prop M tax change dropped legacy `naics_code` columns, **57.6%** of H1 2026 filings in `94107` and **67.1%** in `94102` were left with `NULL` NAICS codes (compared to **8.0%** and **4.5%** after July 6). Raw 2026 tech NAICS totals undercount new startups. Across *all* industries combined, `94102` actually beat `94107` in 2026 YTD net business additions (`+164` vs. `+122`).
+
+If you only watch Luma, `94107` looks like commuter tech demos on Brannan Street. If you only watch city permits, you miss South Park Commons and Dogpatch Hub completely.
+
+<LiveEventsStrip
+	zip="94107"
+	title="Live in 94107 right now (SoMa · Potrero · Dogpatch)"
+	limit={6}
+	utmMedium="data_essay_shadow_cal"
+/>
+
+---
+
+## 2. City neighborhood labels don't match ZIP codes
+
+Even pulling straight from DataSF gets messy fast because official neighborhood names and ZIP codes don't line up.
+
+In DataSF's neighborhood-to-ZIP crosswalk (`jc98-7xvv`), `94107` overlaps **{snapshot.crosswalk.zip94107Neighborhoods.length}** official neighborhoods and `94102` overlaps **{snapshot.crosswalk.zip94102Neighborhoods.length}**. It cuts both ways:
+
+- `"Mission Bay"` spans **{snapshot.crosswalk.neighborhoodsSpanningMultipleZips['Mission Bay'].length}** ZIPs ({snapshot.crosswalk.neighborhoodsSpanningMultipleZips['Mission Bay'].join(', ')}).
+- `"Hayes Valley"` spans **{snapshot.crosswalk.neighborhoodsSpanningMultipleZips['Hayes Valley'].length}** ({snapshot.crosswalk.neighborhoodsSpanningMultipleZips['Hayes Valley'].join(', ')}).
+- `"South of Market"` spans **{snapshot.crosswalk.neighborhoodsSpanningMultipleZips['South of Market'].length}** ({snapshot.crosswalk.neighborhoodsSpanningMultipleZips['South of Market'].join(', ')}).
+
+When we resolved every active Entertainment Commission permit (`86e8-rfem`) back to its real street-verified ZIP code, the leakage jumped right out:
+
+- Out of **17** permits labeled `Mission Bay`, **{snapshot.crosswalk.permitLabelLeakage.missionBayAnalysisLabelByActualZip['94107']}** are in `94107` (Hotel Via, MoMo's, Thee Parkside) and **{snapshot.crosswalk.permitLabelLeakage.missionBayAnalysisLabelByActualZip['94158']}** are in `94158` (Chase Center, Spark Social SF, Parklab Gardens).
+- Out of **27** permits labeled `Hayes Valley`, **{snapshot.crosswalk.permitLabelLeakage.hayesValleyAnalysisLabelByActualZip['94102']}** are in `94102` and **{snapshot.crosswalk.permitLabelLeakage.hayesValleyAnalysisLabelByActualZip['94117']}** are in `94117` (Emporium SF, Underground SF, Fly Bar).
+
+> **A geocoder bug we found in DataSF:** Filtering `g8m3-pdis` by `"Mission Bay"` pulls in **60.7%** out-of-ZIP businesses. That includes **328 active offices at 2 and 4 Embarcadero Center (`94111`)** that DataSF's geocoder places 1.4 km south near Pier 30 (`-122.3882, 37.7818`), inflating City Hall's Mission Bay business count by **12.8%**. Spatial nearest-neighbor lookup isn't safe at Market Street either: our first script bled a `12th St` closure (`case_num 1652902`, `94103`) into `94102` until we added an explicit border check.
+
+During our audit, we had to filter out **{snapshot.overallAudit.boundaryTrapsCount} recurring boundary traps** sitting one to three blocks outside `94107` or `94102`:
+
+| Venue | Address | Often Misfiled As | Actual ZIP | Why It Happens |
+|---|---|---|---|---|
+| **UCSF Genentech Hall** | `600 16th St` | `94107` | `94158` | `"Mission Bay"` spans both ZIPs |
+| **Frontier Tower** | `995 Market St` | `94102` | `94103` | South side of Market near 6th is `94103` |
+| **AWS Builder Loft** | `525 Market St` | `94107` | `94105` | Tagged loosely as SoMa / Downtown |
+| **PlanetScale / SF DB Meetup** | `108 Natoma St` | `94107` | `94105` | `"South of Market"` spans 5 ZIPs |
+| **888 Brannan / 650 Townsend** | `888 Brannan St` | `94107` | `94103` | Corridor crosses the 7th/8th St cutoff |
+| **Studio 45** | `45 29th St` | `94107` | `94110` | Grouped loosely with Dogpatch/Potrero |
+| **Exploratorium** | `Pier 15` | `94107` | `94111` | Waterfront events mixed into SoMa scrapes |
+
+As we wrote in [why auto-scraped SF event calendars break](/blog/why-auto-scraped-sf-event-calendars-break/), the fix is simple: keep each ZIP feed street-honest, and put adjacent ZIPs in a separate nearby section.
+
+---
+
+## 3. 94102 runs on three disconnected layers
+
+`94102` has **{snapshot.zip94102.businesses.totalActive.toLocaleString('en-US')} active businesses**, **{snapshot.zip94102.entertainmentPermits.total} entertainment permits**, and **{snapshot.zip94102.streetClosures.distinctCases} verified street-closure cases** ({snapshot.zip94102.streetClosures.specialEventCases} Special Events, including the weekly Hayes Valley Farmers Market `case_num 1493851` and the pending Hayes St HVNA 2027 Shared Spaces application).
+
+Most local debate focuses on outdoor street closures along Hayes and Octavia. When we mapped all **{snapshot.zip94102.audit.totalEvents} verified events** in `94102`, we found three separate calendars that rarely overlap.
+
+<figure class="data-chart">
+	<img
+		src="/charts/shadow-calendar-94102-layers.png"
+		alt={`Three-layer breakdown of ${snapshot.zip94102.audit.totalEvents} audited events in SF 94102: Layer 1 Permitted Street Closures, EZ and Licensed Venues (${snapshot.zip94102.audit.layers.permittedStreetAndNightlife} of ${snapshot.zip94102.audit.totalEvents} events, 25%; ${snapshot.zip94102.entertainmentPermits.total} active entertainment permits and ${snapshot.zip94102.streetClosures.distinctCases} verified street-closure cases), Layer 2 Public and Nonprofit Civic Anchors (${snapshot.zip94102.audit.layers.civicAndCulturalAnchors} of ${snapshot.zip94102.audit.totalEvents} events, 50%; zero entertainment permits required and zero on Luma), and Layer 3 Grassroots Indoor Salons (${snapshot.zip94102.audit.layers.grassrootsIndoorSalons} of ${snapshot.zip94102.audit.totalEvents} events, 25%; ${snapshot.zip94102.audit.layers.grassrootsIndoorSalons} audited salon events with zero in city permit tables).`}
+		width="1200"
+		height="630"
+		loading="lazy"
+	/>
+	<figcaption>
+		<span>
+			<strong>Figure 2.</strong> Three event layers in <code>94102</code> (20 audited events) plus the combined 34-event blind spot across <code>94107</code> + <code>94102</code>.
+		</span>
+		<span>
+			Download:{' '}
+			<a href="/charts/shadow-calendar-94102-layers.png" download>
+				PNG (1200×630)
+			</a>{' '}
+			·{' '}
+			<a href="/charts/shadow-calendar-94102-layers.svg" download>
+				SVG
+			</a>
+		</span>
+	</figcaption>
+</figure>
+
+1. **Permitted streets & licensed venues ({snapshot.zip94102.audit.layers.permittedStreetAndNightlife} of {snapshot.zip94102.audit.totalEvents}, 25%):** What shows up on city maps: SFJAZZ, Orpheum Theatre, the Hayes Valley Holiday Stroll, and the Saturday Farmers' Market, alongside {snapshot.zip94102.entertainmentPermits.total} licensed spots like Proxy, Biergarten, A Mano, and August Hall.
+2. **Free civic & cultural anchors ({snapshot.zip94102.audit.layers.civicAndCulturalAnchors} of {snapshot.zip94102.audit.totalEvents}, 50%):** Half the events come from public and nonprofit spaces that need no entertainment permits and don't post on Luma. SFPL Main Library (`100 Larkin St`, 5 audited programs including bilingual tech drop-ins and letterpress workshops), Asian Art Museum, Davies Symphony Hall, War Memorial Opera House, and Civic Center Plaza.
+3. **Indoor salons & builder rooms ({snapshot.zip94102.audit.layers.grassrootsIndoorSalons} of {snapshot.zip94102.audit.totalEvents}, 25%):** Smaller indoor gatherings at The Commons SF (`540 & 550 Laguna St`), AI Tinkerers (`466 Geary St`), `198 McAllister St`, and First Thursday galleries, plus recurring unpermitted hosts like Imbue (`292 Ivy St`) and ACCELR8 (`1412 Market St`). One exception from our host check: nearby **TIAT** (`151 Powell St`) *does* hold an active Limited Live Performance permit (`#1952`). None of the 5 audited salon nights appear in DataSF permit tables.
+
+<LiveEventsStrip
+	zip="94102"
+	title="Live in 94102 right now (Hayes Valley · Civic Center)"
+	limit={6}
+	utmMedium="data_essay_shadow_cal"
+/>
+
+---
+
+## 4. Data & methodology
+
+All city numbers come directly from live `data.sf.gov` JSON endpoints via [`scripts/fetch-sf-shadow-calendar.mjs`](https://github.com/CaptainLee2009/myzip-blog/blob/main/scripts/fetch-sf-shadow-calendar.mjs) and are saved in [`src/data/shadow-calendar-94107-94102.json`](https://github.com/CaptainLee2009/myzip-blog/blob/main/src/data/shadow-calendar-94107-94102.json).
+
+| Dataset | Source | Rows Pulled | `data_as_of` | Used For |
+|---|---|---|---|---|
+| **Entertainment Permits** (`86e8-rfem`) | [data.sf.gov/d/86e8-rfem](https://data.sf.gov/d/86e8-rfem) | {snapshot.datasets.entertainmentPermits.citywideRowCount.toLocaleString('en-US')} | {snapshot.datasets.entertainmentPermits.dataAsOf.slice(0, 10)} | Active nightlife/music permits (`POE`, `LLP`, `FPAS`, `EHP`), matched to exact ZIP via BAN + street address |
+| **Street Closures** (`8x25-yybr`) | [data.sf.gov/d/8x25-yybr](https://data.sf.gov/d/8x25-yybr) | {snapshot.datasets.streetClosures.citywideRowCount.toLocaleString('en-US')} segments | {snapshot.datasets.streetClosures.dataAsOf.slice(0, 10)} | SFMTA Special Events and Shared Spaces deduplicated by `case_num` |
+| **Registered Businesses** (`g8m3-pdis`) | [data.sf.gov/d/g8m3-pdis](https://data.sf.gov/d/g8m3-pdis) | {snapshot.datasets.registeredBusinesses.queriedZipRowCount.toLocaleString('en-US')} (15 SF ZIPs) | {snapshot.datasets.registeredBusinesses.dataAsOf.slice(0, 10)} | Active business counts, 2024–2026 tech NAICS counts, and parcel ZIP join keys |
+| **Neighborhood–ZIP Crosswalk** (`jc98-7xvv`) | [data.sf.gov/d/jc98-7xvv](https://data.sf.gov/d/jc98-7xvv) | {snapshot.datasets.neighborhoodZipCrosswalk.citywideRowCount.toLocaleString('en-US')} pairs | {snapshot.datasets.neighborhoodZipCrosswalk.dataAsOf.slice(0, 10)} | Neighborhood-to-ZIP overlap and geocoder outlier filtering |
+
+**Quick caveats:**
+- The audit covers **{snapshot.overallAudit.totalEvents} events** ({snapshot.zip94107.audit.totalEvents} in `94107`, {snapshot.zip94102.audit.totalEvents} in `94102`) from Nov 28 – Dec 14, 2026, plus **{snapshot.overallAudit.totalAnchorVenues} recurring venues** ({snapshot.overallAudit.recurringLumaHosts} on Luma: {snapshot.overallAudit.dualPublisherHosts} dual-publishers and {snapshot.overallAudit.lumaOnlyHosts} Luma-only; plus {snapshot.overallAudit.offLumaCulturalCivicAnchors} off-Luma civic/cultural anchors).
+- We don't scrape or republish Luma pages; every event card on MyZip links straight to the organizer's own site or box office.
+- Permit counts reflect active permit records (`permit_number`); a few venues hold more than one license.
+
+Live boards (no login required): [my.zip/us/94107/events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=data_essay_shadow_cal) and [my.zip/us/94102/events](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=data_essay_shadow_cal). You can also check our weekly guides for [SF 94107](/blog/sf-events-pilot-94107/) and [SF 94102](/blog/sf-events-hayes-valley-94102/).
