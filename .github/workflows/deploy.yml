@@ -3,9 +3,9 @@ name: Deploy Blog to GitHub Pages
 on:
   push:
     branches: [main]
-  # Refresh Living SF Events Hubs every Mon & Thu at 07:30 PT (15:30 UTC during PST / 08:30 PDT)
+  # Refresh Living SF Events Hubs every Mon & Thu at 09:30 PT (17:30 UTC during PST / 10:30 PDT), after curated drops finish
   schedule:
-    - cron: '30 15 * * 1,4'
+    - cron: '30 17 * * 1,4'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow_urls: ${{ steps.sitemap.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,8 +39,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run unit tests
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Extract sitemap URLs for IndexNow
+        id: sitemap
+        continue-on-error: true
+        run: node scripts/extract-sitemap-urls.mjs dist
 
       - uses: actions/configure-pages@v5
         with:
@@ -61,19 +71,36 @@ jobs:
 
       - name: Push updated URLs to IndexNow (Bing / Naver / Perplexity / ChatGPT Search)
         continue-on-error: true
+        env:
+          INDEXNOW_KEY: "b7e4c92a1f8d4e60a3c5f192d8b4e701"
+          INDEXNOW_URLS_JSON: ${{ needs.build.outputs.indexnow_urls }}
         run: |
-          INDEXNOW_KEY="b7e4c92a1f8d4e60a3c5f192d8b4e701"
-          curl -fsS --connect-timeout 10 --max-time 15 -X POST "https://api.indexnow.org/indexnow" \
+          PAYLOAD=$(node --input-type=module -e '
+            const key = process.env.INDEXNOW_KEY;
+            let urls = [];
+            try {
+              urls = JSON.parse(process.env.INDEXNOW_URLS_JSON || "[]");
+            } catch {}
+            urls = Array.isArray(urls)
+              ? urls.filter((u) => typeof u === "string" && u.startsWith("https://blog.my.zip/")).slice(0, 10000)
+              : [];
+            if (urls.length === 0) process.exit(2);
+            process.stdout.write(JSON.stringify({
+              host: "blog.my.zip",
+              key,
+              keyLocation: `https://blog.my.zip/${key}.txt`,
+              urlList: urls,
+            }));
+          ') || {
+            echo "Skipping IndexNow ping (no sitemap URLs extracted)"
+            exit 0
+          }
+          HTTP_CODE=$(curl -sS --connect-timeout 10 --max-time 15 -o /dev/null -w '%{http_code}' \
+            -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "{
-              \"host\": \"blog.my.zip\",
-              \"key\": \"${INDEXNOW_KEY}\",
-              \"keyLocation\": \"https://blog.my.zip/${INDEXNOW_KEY}.txt\",
-              \"urlList\": [
-                \"https://blog.my.zip/\",
-                \"https://blog.my.zip/blog/\",
-                \"https://blog.my.zip/blog/sf-events-pilot-94107/\",
-                \"https://blog.my.zip/blog/sf-events-hayes-valley-94102/\",
-                \"https://blog.my.zip/blog/why-auto-scraped-sf-event-calendars-break/\"
-              ]
-            }" && echo "IndexNow ping succeeded" || echo "IndexNow ping failed (non-fatal)"
+            --data-binary "${PAYLOAD}") || HTTP_CODE="${HTTP_CODE:-000}"
+          if [ "${HTTP_CODE}" -ge 200 ] && [ "${HTTP_CODE}" -lt 300 ]; then
+            echo "IndexNow ping succeeded (HTTP ${HTTP_CODE})"
+          else
+            echo "IndexNow ping returned HTTP ${HTTP_CODE} (non-fatal)"
+          fi

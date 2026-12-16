@@ -6,6 +6,8 @@
 
 - [SF SoMa / Potrero / Dogpatch · 94107 Events](https://my.zip/us/94107/events): Hand-curated local events, builder nights, and community happenings in 94107.
 - [SF Civic Center / Hayes Valley · 94102 Events](https://my.zip/us/94102/events): Hand-curated neighborhood events, markets, and arts in 94102.
+- [South Korea Neighborhood Hub · /kr](https://my.zip/kr): Korean neighborhood timelines across Seoul, Bundang/Pangyo, and Gwangju (login-free).
+- [Korea Weekend Picks · /kr/weekend](https://my.zip/kr/weekend): Curated weekend exhibitions, pop-ups, and family picks across Seongsu, Gangnam, Bundang/Pangyo, and Gwangju Buk-gu.
 - [San Jose · 95129](https://my.zip/us/95129): Live West San Jose neighborhood timeline.
 - [MyZip Home](https://my.zip): Browse any US ZIP code or search for your neighborhood with zero login wall.
 
@@ -13,7 +15,6 @@
 
 - [Philadelphia · 19106](https://my.zip/us/19106): Benjamin Franklin, clearly labeled as an AI recreation.
 - [Hannibal · 63401](https://my.zip/us/63401): Mark Twain, clearly labeled as an AI recreation.
-- [Seoul · 03045](https://my.zip/kr/03045): King Sejong the Great, clearly labeled as an AI recreation.
 
 ## Stories on blog.my.zip
 

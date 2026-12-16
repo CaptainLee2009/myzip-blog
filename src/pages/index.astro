@@ -38,6 +38,7 @@ const [featured, ...rest] = posts;
 					<span class="pills-label">Live right now:</span>
 					<a class="pill pill-featured" href="https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF SoMa · 94107 Events</a>
 					<a class="pill pill-featured" href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF Hayes Valley · 94102 Events</a>
+					<a class="pill pill-featured" href="https://my.zip/kr/weekend?s=share&utm_source=blog&utm_medium=pilot_pill">Korea Weekend Picks · /kr/weekend</a>
 					<a class="pill" href="https://my.zip/us/95129?s=share&utm_source=blog&utm_medium=pilot_pill">San Jose · 95129</a>
 				</div>
 
@@ -111,24 +112,25 @@ const [featured, ...rest] = posts;
 			}
 		</main>
 		<Footer />
-		<script is:inline>
+		<script>
+			import { applyAttributionToUrl, getOrCaptureAttribution } from '../lib/attribution';
+
 			const form = document.getElementById('zip-jump-form');
-			const input = document.getElementById('zip-input');
+			const input = document.getElementById('zip-input') as HTMLInputElement | null;
 			if (form && input) {
 				form.addEventListener('submit', (event) => {
 					event.preventDefault();
 					const raw = String(input.value || '').trim();
 					const utm = 's=share&utm_source=blog&utm_medium=hero_jump';
-					if (!raw) {
-						window.location.href = `https://my.zip/us/94107/events?${utm}`;
-						return;
+					const attribution = getOrCaptureAttribution();
+					let dest = `https://my.zip/us/94107/events?${utm}`;
+					if (raw) {
+						const usZipMatch = raw.match(/^(\d{5})(?:-\d{4})?$/);
+						dest = usZipMatch
+							? `https://my.zip/us/${usZipMatch[1]}?${utm}`
+							: `https://my.zip/search?q=${encodeURIComponent(raw)}&${utm}`;
 					}
-					const usZipMatch = raw.match(/^(\d{5})(?:-\d{4})?$/);
-					if (usZipMatch) {
-						window.location.href = `https://my.zip/us/${usZipMatch[1]}?${utm}`;
-						return;
-					}
-					window.location.href = `https://my.zip/search?q=${encodeURIComponent(raw)}&${utm}`;
+					window.location.href = applyAttributionToUrl(dest, window.location.pathname, attribution);
 				});
 			}
 		</script>
