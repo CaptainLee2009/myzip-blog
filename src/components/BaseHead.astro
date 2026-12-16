@@ -126,3 +126,9 @@ const jsonLdPayload = JSON.stringify(
 
 <!-- Structured Data -->
 <script is:inline type="application/ld+json" set:html={jsonLdPayload} />
+
+<!-- Cookieless blog-to-app referrer/UTM carry-forward -->
+<script>
+	import { initBlogAttribution } from '../lib/attribution';
+	initBlogAttribution();
+</script>

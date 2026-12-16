@@ -140,16 +140,23 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 			</article>
 		</main>
 		<Footer />
-		<script is:inline>
+		<script>
+			import { canonicalCopyUrl } from '../lib/attribution';
+
 			const copyBtn = document.getElementById('copy-story-link');
 			if (copyBtn && navigator.clipboard) {
+				const defaultLabel = copyBtn.textContent || 'Copy link';
+				let resetTimer: number | undefined;
 				copyBtn.addEventListener('click', async () => {
 					try {
-						await navigator.clipboard.writeText(window.location.href);
-						const prev = copyBtn.textContent;
+						await navigator.clipboard.writeText(
+							canonicalCopyUrl(window.location.origin, window.location.pathname),
+						);
 						copyBtn.textContent = 'Copied!';
-						setTimeout(() => {
-							copyBtn.textContent = prev;
+						if (resetTimer !== undefined) window.clearTimeout(resetTimer);
+						resetTimer = window.setTimeout(() => {
+							copyBtn.textContent = defaultLabel;
+							resetTimer = undefined;
 						}, 1800);
 					} catch {
 						// ignore clipboard failure
