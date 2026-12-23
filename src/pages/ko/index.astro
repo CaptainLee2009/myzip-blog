@@ -2,21 +2,15 @@
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 
 const guides = (await getCollection('ko')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-function readingMinutesKo(body?: string): number {
-	const chars = (body || '').replace(/\s+/g, '').length;
-	return Math.max(2, Math.round(chars / 450));
-}
-
-const pageTitle = '한국 동네 생활 가이드';
+const pageTitle = '한국 동네 가이드';
 const pageDescription =
-	'성수동, 강남구, 분당·판교 주민을 위한 매일의 동네 생활 가이드 — 아침 날씨·초미세먼지, 동네 소식, 로컬 카페·식당, 팝업과 주말 코스까지.';
+	'성수동, 강남구, 분당·판교의 오늘 날씨, 동네 소식, 로컬 스팟을 로그인 없이 한 화면에서 봅니다.';
 const alternates = [
 	{ hreflang: 'ko', href: 'https://blog.my.zip/ko/' },
 	{ hreflang: 'en', href: 'https://blog.my.zip/' },
@@ -39,17 +33,12 @@ const alternates = [
 		<Header lang="ko" />
 		<main>
 			<section class="hero">
-				<span class="badge">매일 여는 동네 생활 홈</span>
-				<h1>우리 동네의 하루를 한 화면에.</h1>
+				<h1>한국 동네 가이드</h1>
 				<p class="hero-sub">
-					주말 여행 정보만 모아둔 페이지가 아닙니다. 출근 전 기온과 초미세먼지, 걸어서 닿는 로컬
-					카페·식당, 동네 소식과 팝업, 그리고 여유로운 주말 코스까지
-					<a href="https://my.zip/kr/locality/kr_11200?r=blog_ko_home&s=share&utm_source=blog&utm_medium=hero">MyZip</a>
-					타임라인을 일상에서 활용하는 방법을 정리했습니다.
+					성수동, 강남구, 분당·판교의 오늘 날씨와 동네 소식을 로그인 없이 바로 봅니다.
 				</p>
 
 				<div class="pilot-pills" aria-label="한국 주요 동네 타임라인 바로가기">
-					<span class="pills-label">실시간 동네 홈:</span>
 					<a
 						class="pill pill-featured"
 						href="https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu&s=share&utm_source=blog&utm_medium=pilot_pill"
@@ -72,17 +61,12 @@ const alternates = [
 						class="pill"
 						href="https://my.zip/kr/weekend?r=blog_ko_home&s=share&utm_source=blog&utm_medium=pilot_pill"
 					>
-						주말 나들이 코스 (보너스)
+						주말 코스
 					</a>
 				</div>
 			</section>
 
-			<section class="guides-section" aria-label="동네별 생활 가이드">
-				<div class="section-head">
-					<h2>동네별 생활 가이드</h2>
-					<a href="/blog/" class="all-link">English Stories &rarr;</a>
-				</div>
-
+			<section class="guides-section" aria-label="동네별 가이드">
 				<ul class="guide-grid">
 					{
 						guides.map((guide) => (
@@ -92,21 +76,20 @@ const alternates = [
 										<span class="cat-label">{guide.data.localityName}</span>
 										<span>&middot;</span>
 										<span>{guide.data.regionName}</span>
-										<span>&middot;</span>
-										<FormattedDate date={guide.data.pubDate} lang="ko" />
-										<span>&middot;</span>
-										<span>약 {readingMinutesKo(guide.body)}분</span>
 									</div>
-									<h3>
+									<h2>
 										<a href={`/ko/${guide.id}/`}>{guide.data.title}</a>
-									</h3>
+									</h2>
 									<p>{guide.data.description}</p>
 									<div class="card-links">
-										<a class="read-more" href={`/ko/${guide.id}/`}>
-											가이드 읽기 &rarr;
+										<a class="btn-primary card-btn" href={guide.data.primaryUrl}>
+											동네 홈 열기 &rarr;
 										</a>
-										<a class="timeline-link" href={guide.data.primaryUrl}>
-											실시간 동네 홈 열기
+										<a class="read-more" href={`/ko/${guide.id}/`}>
+											가이드 보기
+										</a>
+										<a class="timeline-link" href={guide.data.weekendUrl}>
+											주말 코스
 										</a>
 									</div>
 								</article>
@@ -124,19 +107,18 @@ const alternates = [
 		word-break: keep-all;
 	}
 	.hero {
-		padding: 1.25rem 0 2.25rem;
-		max-width: 760px;
+		padding: 0.75rem 0 2rem;
+		max-width: 720px;
 	}
 	.hero h1 {
-		margin-top: 0.9rem;
-		margin-bottom: 0.85rem;
+		margin-bottom: 0.6rem;
 		line-height: 1.28;
 	}
 	.hero-sub {
-		font-size: 1.06rem;
-		line-height: 1.72;
+		font-size: 1.05rem;
+		line-height: 1.65;
 		color: var(--ink-muted);
-		margin-bottom: 1.4rem;
+		margin-bottom: 1.2rem;
 	}
 	.pilot-pills {
 		display: flex;
@@ -144,11 +126,6 @@ const alternates = [
 		align-items: center;
 		gap: 0.5rem;
 		font-size: 0.88rem;
-	}
-	.pills-label {
-		color: var(--ink-subtle);
-		font-weight: 700;
-		margin-right: 0.2rem;
 	}
 	.pill {
 		padding: 0.36rem 0.85rem;
@@ -169,32 +146,16 @@ const alternates = [
 		border-color: var(--accent);
 		color: var(--accent);
 	}
-	.section-head {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.25rem;
-	}
-	.section-head h2 {
-		margin: 0;
-		font-size: 1.35rem;
-	}
-	.all-link {
-		font-size: 0.88rem;
-		font-weight: 700;
-		text-decoration: none;
-	}
 	.guide-grid {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 1.15rem;
+		gap: 1rem;
 	}
 	.guide-card {
-		padding: 1.45rem 1.5rem;
+		padding: 1.35rem 1.45rem;
 		border-radius: var(--radius-lg);
 		border: 1px solid var(--border);
 		background: var(--surface);
@@ -211,36 +172,40 @@ const alternates = [
 		gap: 0.45rem;
 		font-size: 0.82rem;
 		color: var(--ink-subtle);
-		margin-bottom: 0.55rem;
+		margin-bottom: 0.45rem;
 	}
 	.cat-label {
 		color: var(--accent);
 		font-weight: 700;
 	}
-	.guide-card h3 {
-		margin: 0 0 0.55rem;
-		font-size: 1.32rem;
-		line-height: 1.38;
+	.guide-card h2 {
+		margin: 0 0 0.4rem;
+		font-size: 1.28rem;
+		line-height: 1.35;
 	}
-	.guide-card h3 a {
+	.guide-card h2 a {
 		color: var(--ink);
 		text-decoration: none;
 	}
-	.guide-card h3 a:hover {
+	.guide-card h2 a:hover {
 		color: var(--accent);
 	}
 	.guide-card p {
 		margin: 0 0 1rem;
-		font-size: 0.96rem;
-		line-height: 1.65;
+		font-size: 0.95rem;
+		line-height: 1.6;
 	}
 	.card-links {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 1rem;
-		font-size: 0.9rem;
+		gap: 0.9rem;
+		font-size: 0.88rem;
 		font-weight: 700;
+	}
+	.card-btn {
+		padding: 0.44rem 0.9rem;
+		font-size: 0.84rem;
 	}
 	.read-more {
 		text-decoration: none;
