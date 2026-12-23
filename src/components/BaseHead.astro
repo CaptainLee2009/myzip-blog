@@ -4,6 +4,11 @@ import type { ImageMetadata } from 'astro';
 import { Font } from 'astro:assets';
 import { SITE_TITLE } from '../consts';
 
+interface AlternateLink {
+	hreflang: string;
+	href: string;
+}
+
 interface Props {
 	title: string;
 	description: string;
@@ -13,9 +18,17 @@ interface Props {
 	pubDate?: Date;
 	updatedDate?: Date;
 	category?: string;
+	lang?: 'en' | 'ko';
+	fullTitleOverride?: string;
+	alternates?: AlternateLink[];
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const rawPathname = Astro.url.pathname;
+const normalizedPathname =
+	rawPathname === '/' || /\.[a-z0-9]+$/i.test(rawPathname) || rawPathname.endsWith('/')
+		? rawPathname
+		: `${rawPathname}/`;
+const canonicalURL = new URL(normalizedPathname, Astro.site);
 
 const {
 	title,
@@ -26,9 +39,15 @@ const {
 	pubDate,
 	updatedDate,
 	category,
+	lang = 'en',
+	fullTitleOverride,
+	alternates = [],
 } = Astro.props;
 
-const fullTitle = title === SITE_TITLE ? SITE_TITLE : `${title} · ${SITE_TITLE}`;
+const fullTitle =
+	fullTitleOverride ?? (title === SITE_TITLE ? SITE_TITLE : `${title} · ${SITE_TITLE}`);
+const ogLocale = lang === 'ko' ? 'ko_KR' : 'en_US';
+const inLanguage = lang === 'ko' ? 'ko-KR' : 'en-US';
 const ogImageURL = new URL(ogImagePath || image?.src || '/og/default.png', Astro.site);
 
 const organizationLd = {
@@ -48,6 +67,7 @@ const blogPostingLd =
 				'@type': 'BlogPosting',
 				headline: title,
 				description,
+				inLanguage,
 				image: [ogImageURL.toString()],
 				datePublished: pubDate.toISOString(),
 				dateModified: (updatedDate ?? pubDate).toISOString(),
@@ -90,8 +110,9 @@ const jsonLdPayload = JSON.stringify(
 
 <Font cssVariable="--font-atkinson" preload />
 
-<!-- Canonical URL -->
+<!-- Canonical & Hreflang -->
 <link rel="canonical" href={canonicalURL} />
+{alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 
 <!-- Primary Meta Tags -->
 <title>{fullTitle}</title>
@@ -100,6 +121,7 @@ const jsonLdPayload = JSON.stringify(
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={fullTitle} />

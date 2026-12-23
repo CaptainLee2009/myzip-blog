@@ -2,7 +2,7 @@
 title: 'Curated Local Events in San Francisco 94102 (Hayes Valley & Civic Center)'
 description: 'Walkable neighborhood events in SF 94102 — Hayes Valley strolls, farmers markets, Asian Art Museum nights, and Civic Center builder meetups, synced live from my.zip.'
 pubDate: '2026-11-28'
-updatedDate: '2026-11-28'
+updatedDate: '2026-12-22'
 heroImage: '../../assets/neighborhood.jpg'
 category: 'SF 94102 Hub'
 ctaZip: '94102'
@@ -11,7 +11,7 @@ liveEventsZip: '94102'
 
 **SF `94102` (Hayes Valley, Civic Center, and the Octavia corridor)** packs museums, public plazas, Saturday markets, and evening builder meetups within a ten-minute walk — yet most of them live on disconnected neighborhood calendars.
 
-The live strip above syncs directly from [my.zip/us/94102/events](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=hub_94102) every Monday and Thursday morning. Zero login wall, zero ads, and every card points straight to the organizer's official RSVP or event page.
+The live strip above syncs directly from [my.zip/us/94102](https://my.zip/us/94102?r=blog_cta&s=share&utm_source=blog&utm_medium=hub_94102) every Monday and Thursday morning. Zero login wall, zero ads, and every card points straight to the organizer's official RSVP or event page.
 
 Looking for **SoMa, Potrero Hill, or Dogpatch**? Jump to our [SF 94107 Events Hub](/blog/sf-events-pilot-94107/).
 
@@ -29,4 +29,4 @@ Want to see why automated scrapers get local calendars so wrong? Read our [94107
 
 ## Join the 94102 timeline
 
-Open [my.zip/us/94102/events](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=hub_94102) to browse every upcoming card, tap **Interested** to save events to your neighborhood home base, or share a direct card link into your building or block chat.
+Open [my.zip/us/94102](https://my.zip/us/94102?r=blog_cta&s=share&utm_source=blog&utm_medium=hub_94102) to browse the live neighborhood timeline, save upcoming events to your neighborhood home base, or share a direct card link into your building or block chat.

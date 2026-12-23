@@ -4,9 +4,15 @@ import type { HTMLAttributes } from 'astro/types';
 type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/');
+const normalize = (value: string) => {
+	const cleaned = value.replace(/\/+$/, '');
+	return cleaned === '' ? '/' : cleaned;
+};
+const normHref = normalize(String(href || '/'));
+const normPath = normalize(pathname);
+const isActive =
+	normHref === '/' ? normPath === '/' : normPath === normHref || normPath.startsWith(`${normHref}/`);
 ---
 
 <a href={href} class:list={[className, { active: isActive }]} {...props}>

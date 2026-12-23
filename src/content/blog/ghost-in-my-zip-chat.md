@@ -2,6 +2,7 @@
 title: 'Ghost in my zip: history, right where you live'
 description: 'Meet the AI-recreated historical figures anchored to real places in your neighborhood — and now, talk to them.'
 pubDate: '2026-08-24'
+updatedDate: '2026-12-22'
 ---
 
 Every zip code has history in it, even the ones that feel brand new. A house someone famous grew up in. A street that used to be something else. A person who mattered here, once, and then time moved on.
@@ -35,6 +36,6 @@ Three personas is not a lot. We'd rather ship something real and grow it careful
 
 ## Try it
 
-Find a Ghost in my zip post in your timeline (or visit a zip with one — [Philadelphia's 19106](https://my.zip/us/19106?s=share&utm_source=blog&utm_medium=story), [Hannibal's 63401](https://my.zip/us/63401?s=share&utm_source=blog&utm_medium=story), [Seoul's 03045](https://my.zip/kr/03045?s=share&utm_source=blog&utm_medium=story)) and look for the Chat button. Say hello.
+Find a Ghost in my zip post in your timeline (or visit a neighborhood with one — [Philadelphia's 19106](https://my.zip/us/19106?r=blog_cta&s=share&utm_source=blog&utm_medium=story), [Hannibal's 63401](https://my.zip/us/63401?r=blog_cta&s=share&utm_source=blog&utm_medium=story), [Seoul's Jongno-gu](https://my.zip/kr/locality/kr_11110?r=blog_cta&s=share&utm_source=blog&utm_medium=story)) and look for the Chat button. Say hello.
 
 We'll keep writing about what we build, here.

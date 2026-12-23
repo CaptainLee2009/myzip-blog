@@ -206,6 +206,34 @@ export function derivePageSlug(pathname: string): string {
 	return slug || 'home';
 }
 
+export function deriveReferralCohort(
+	url: URL,
+	pathname: string,
+	placement: string,
+): string {
+	const existing = sanitizeToken(url.searchParams.get('r'));
+	if (existing) return existing;
+
+	if (placement === 'nav') return 'blog_header';
+	if (placement === 'footer') return 'blog_footer';
+	if (placement === 'hero' || placement === 'hero_jump' || placement === 'pilot_pill') {
+		return 'blog_home';
+	}
+
+	const destPath = url.pathname.toLowerCase();
+	if (destPath.includes('/kr_11200')) return 'blog_kr_seongsu';
+	if (destPath.includes('/kr_11680')) return 'blog_kr_gangnam';
+	if (destPath.includes('/kr_41135')) return 'blog_kr_bundang';
+
+	const pagePath = (pathname || '').toLowerCase();
+	if (pagePath.includes('/ko/seongsu')) return 'blog_kr_seongsu';
+	if (pagePath.includes('/ko/gangnam')) return 'blog_kr_gangnam';
+	if (pagePath.includes('/ko/bundang')) return 'blog_kr_bundang';
+	if (pagePath === '/ko' || pagePath === '/ko/') return 'blog_ko_home';
+
+	return 'blog_cta';
+}
+
 export function applyAttributionToUrl(
 	rawHref: string,
 	pathname: string,
@@ -229,6 +257,9 @@ export function applyAttributionToUrl(
 		sanitizeToken(url.searchParams.get('utm_content')) ??
 		sanitizeToken(url.searchParams.get('utm_medium')) ??
 		'blog_link';
+
+	const cohort = deriveReferralCohort(url, pathname, placement);
+	url.searchParams.set('r', cohort);
 
 	if (!url.searchParams.get('s')) {
 		url.searchParams.set('s', 'share');

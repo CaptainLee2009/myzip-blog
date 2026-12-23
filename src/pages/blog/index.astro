@@ -5,7 +5,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -15,12 +15,15 @@ function readingMinutes(body?: string): number {
 	const words = (body || '').trim().split(/\s+/).filter(Boolean).length;
 	return Math.max(1, Math.round(words / 220));
 }
+
+const archiveDescription =
+	'Complete archive of MyZip engineering dispatches, San Francisco neighborhood event audits, and product updates.';
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title="Stories" description={SITE_DESCRIPTION} />
+		<BaseHead title="All Stories" description={archiveDescription} />
 	</head>
 	<body>
 		<Header />

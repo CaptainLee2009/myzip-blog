@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+
+const guides = (await getCollection('ko')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const pageTitle = '한국 동네 가이드';
+const pageDescription =
+	'성수동, 강남구, 분당·판교의 오늘 날씨, 동네 소식, 로컬 스팟을 로그인 없이 한 화면에서 봅니다.';
+const alternates = [
+	{ hreflang: 'ko', href: 'https://blog.my.zip/ko/' },
+	{ hreflang: 'en', href: 'https://blog.my.zip/' },
+	{ hreflang: 'x-default', href: 'https://blog.my.zip/' },
+];
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead
+			title={pageTitle}
+			description={pageDescription}
+			ogImagePath="/og/ko/default.png"
+			lang="ko"
+			alternates={alternates}
+		/>
+	</head>
+	<body class="ko-page">
+		<Header lang="ko" />
+		<main>
+			<section class="hero">
+				<h1>한국 동네 가이드</h1>
+				<p class="hero-sub">
+					성수동, 강남구, 분당·판교의 오늘 날씨와 동네 소식을 로그인 없이 바로 봅니다.
+				</p>
+
+				<div class="pilot-pills" aria-label="한국 주요 동네 타임라인 바로가기">
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						성수동 · 성동구
+					</a>
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_11680?r=blog_kr_gangnam&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						강남구
+					</a>
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_41135?r=blog_kr_bundang&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						분당 · 판교
+					</a>
+					<a
+						class="pill"
+						href="https://my.zip/kr/weekend?r=blog_ko_home&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						주말 코스
+					</a>
+				</div>
+			</section>
+
+			<section class="guides-section" aria-label="동네별 가이드">
+				<ul class="guide-grid">
+					{
+						guides.map((guide) => (
+							<li>
+								<article class="guide-card">
+									<div class="meta-row">
+										<span class="cat-label">{guide.data.localityName}</span>
+										<span>&middot;</span>
+										<span>{guide.data.regionName}</span>
+									</div>
+									<h2>
+										<a href={`/ko/${guide.id}/`}>{guide.data.title}</a>
+									</h2>
+									<p>{guide.data.description}</p>
+									<div class="card-links">
+										<a class="btn-primary card-btn" href={guide.data.primaryUrl}>
+											동네 홈 열기 &rarr;
+										</a>
+										<a class="read-more" href={`/ko/${guide.id}/`}>
+											가이드 보기
+										</a>
+										<a class="timeline-link" href={guide.data.weekendUrl}>
+											주말 코스
+										</a>
+									</div>
+								</article>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer lang="ko" />
+	</body>
+</html>
+<style>
+	.ko-page {
+		word-break: keep-all;
+	}
+	.hero {
+		padding: 0.75rem 0 2rem;
+		max-width: 720px;
+	}
+	.hero h1 {
+		margin-bottom: 0.6rem;
+		line-height: 1.28;
+	}
+	.hero-sub {
+		font-size: 1.05rem;
+		line-height: 1.65;
+		color: var(--ink-muted);
+		margin-bottom: 1.2rem;
+	}
+	.pilot-pills {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.88rem;
+	}
+	.pill {
+		padding: 0.36rem 0.85rem;
+		border-radius: 999px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--ink-muted);
+		text-decoration: none;
+		font-weight: 700;
+		transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+	}
+	.pill-featured {
+		background: var(--accent-soft);
+		border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+		color: var(--accent);
+	}
+	.pill:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.guide-grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+	.guide-card {
+		padding: 1.35rem 1.45rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+	.guide-card:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow-sm);
+	}
+	.meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.82rem;
+		color: var(--ink-subtle);
+		margin-bottom: 0.45rem;
+	}
+	.cat-label {
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.guide-card h2 {
+		margin: 0 0 0.4rem;
+		font-size: 1.28rem;
+		line-height: 1.35;
+	}
+	.guide-card h2 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.guide-card h2 a:hover {
+		color: var(--accent);
+	}
+	.guide-card p {
+		margin: 0 0 1rem;
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+	.card-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.9rem;
+		font-size: 0.88rem;
+		font-weight: 700;
+	}
+	.card-btn {
+		padding: 0.44rem 0.9rem;
+		font-size: 0.84rem;
+	}
+	.read-more {
+		text-decoration: none;
+		color: var(--accent);
+	}
+	.timeline-link {
+		text-decoration: none;
+		color: var(--ink-muted);
+	}
+	.timeline-link:hover {
+		color: var(--accent);
+	}
+</style>
