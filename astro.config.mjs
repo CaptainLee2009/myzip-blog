@@ -3,12 +3,27 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { buildSitemapLastmodMap, resolveSitemapLastmod } from './src/lib/sitemap-lastmod.mjs';
+
+const sitemapLastmodMap = buildSitemapLastmodMap(process.cwd());
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://blog.my.zip',
 	output: 'static',
-	integrations: [mdx(), sitemap()],
+	trailingSlash: 'always',
+	integrations: [
+		mdx(),
+		sitemap({
+			serialize(item) {
+				const lastmod = resolveSitemapLastmod(item.url, sitemapLastmodMap);
+				if (lastmod) {
+					item.lastmod = lastmod;
+				}
+				return item;
+			},
+		}),
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),

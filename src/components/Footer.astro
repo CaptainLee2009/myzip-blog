@@ -1,4 +1,10 @@
 ---
+interface Props {
+	lang?: 'en' | 'ko';
+}
+
+const { lang = 'en' } = Astro.props;
+const isKo = lang === 'ko';
 const today = new Date();
 ---
 
@@ -7,41 +13,83 @@ const today = new Date();
 		<div class="footer-brand">
 			<strong>MyZip</strong>
 			<p>
-				A hyper-local agentic timeline built for your neighborhood. MyZip is an independent project
-				operated by its founder.
+				{
+					isKo
+						? '로그인 없이 바로 여는 우리 동네 하이퍼로컬 타임라인. MyZip은 설립자가 독립적으로 운영하는 프로젝트입니다.'
+						: 'A hyper-local agentic timeline built for your neighborhood. MyZip is an independent project operated by its founder.'
+				}
 			</p>
 		</div>
 		<div class="footer-links">
 			<div>
-				<h4>Explore Live</h4>
+				<h4>{isKo ? '한국 동네 타임라인' : 'Explore Live'}</h4>
 				<ul>
-					<li><a href="https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=footer">SF SoMa · 94107 Events</a></li>
-					<li><a href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=footer">SF Civic Center · 94102 Events</a></li>
-					<li><a href="https://my.zip/kr/weekend?s=share&utm_source=blog&utm_medium=footer">Korea Weekend Picks · /kr/weekend</a></li>
-					<li><a href="https://my.zip/us/95129?s=share&utm_source=blog&utm_medium=footer">San Jose · 95129</a></li>
-					<li><a href="https://my.zip?s=share&utm_source=blog&utm_medium=footer">Open my.zip</a></li>
+					<li>
+						<a href="https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu&s=share&utm_source=blog&utm_medium=footer">
+							{isKo ? '성수동 · 성동구 타임라인' : 'Seoul Seongsu · 성동구'}
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/kr/locality/kr_11680?r=blog_kr_gangnam&s=share&utm_source=blog&utm_medium=footer">
+							{isKo ? '강남구 동네 타임라인' : 'Seoul Gangnam · 강남구'}
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/kr/locality/kr_41135?r=blog_kr_bundang&s=share&utm_source=blog&utm_medium=footer">
+							{isKo ? '분당 · 판교 동네 타임라인' : 'Bundang · Pangyo · 분당구'}
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/kr/weekend?r=blog_footer&s=share&utm_source=blog&utm_medium=footer">
+							{isKo ? '주말 나들이 코스 (보너스)' : 'Korea Weekend Picks · /kr/weekend'}
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/us/94107?r=blog_footer&s=share&utm_source=blog&utm_medium=footer">
+							SF SoMa · 94107
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/us/94102?r=blog_footer&s=share&utm_source=blog&utm_medium=footer">
+							SF Civic Center · 94102
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip/us/95129?r=blog_footer&s=share&utm_source=blog&utm_medium=footer">
+							San Jose · 95129
+						</a>
+					</li>
+					<li>
+						<a href="https://my.zip?r=blog_footer&s=share&utm_source=blog&utm_medium=footer">
+							{isKo ? 'my.zip 홈 열기' : 'Open my.zip'}
+						</a>
+					</li>
 				</ul>
 			</div>
 			<div>
-				<h4>Blog</h4>
+				<h4>{isKo ? '블로그' : 'Blog'}</h4>
 				<ul>
-					<li><a href="/blog">All Stories</a></li>
-					<li><a href="/about">About</a></li>
+					<li><a href="/ko/">{isKo ? '한국 동네 가이드' : '한국어 동네 가이드 (KR)'}</a></li>
+					<li><a href="/blog/">{isKo ? '영문 아카이브 (All Stories)' : 'All Stories'}</a></li>
+					<li><a href="/about/">{isKo ? 'MyZip 소개' : 'About'}</a></li>
 					<li><a href="/rss.xml">RSS Feed</a></li>
 					<li><a href="https://github.com/CaptainLee2009/myzip-blog" target="_blank" rel="noopener">GitHub</a></li>
 				</ul>
 			</div>
 			<div>
-				<h4>Trust &amp; Legal</h4>
+				<h4>{isKo ? '정책 및 안내' : 'Trust & Legal'}</h4>
 				<ul>
-					<li><a href="https://my.zip/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
-					<li><a href="https://my.zip/legal/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+					<li><a href="https://my.zip/legal/privacy" target="_blank" rel="noopener">{isKo ? '개인정보처리방침' : 'Privacy Policy'}</a></li>
+					<li><a href="https://my.zip/legal/terms" target="_blank" rel="noopener">{isKo ? '이용약관' : 'Terms of Service'}</a></li>
 				</ul>
 			</div>
 		</div>
 	</div>
 	<div class="footer-bottom">
-		<span>&copy; {today.getFullYear()} MyZip. Built in public for real neighborhoods.</span>
+		<span>
+			&copy; {today.getFullYear()} MyZip.{' '}
+			{isKo ? '실제 동네 주민을 위해 공개적으로 만듭니다.' : 'Built in public for real neighborhoods.'}
+		</span>
 	</div>
 </footer>
 <style>

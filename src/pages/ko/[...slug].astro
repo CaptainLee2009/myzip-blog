@@ -1,0 +1,39 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import KoGuide from '../../layouts/KoGuide.astro';
+
+export async function getStaticPaths() {
+	const guides = await getCollection('ko');
+	return guides.map((guide) => ({
+		params: { slug: guide.id },
+		props: {
+			guide,
+			relatedGuides: guides
+				.filter((other) => other.id !== guide.id)
+				.map((other) => ({
+					id: other.id,
+					title: other.data.title,
+					localityName: other.data.localityName,
+					description: other.data.description,
+				})),
+		},
+	}));
+}
+
+interface Props {
+	guide: CollectionEntry<'ko'>;
+	relatedGuides: Array<{
+		id: string;
+		title: string;
+		localityName: string;
+		description: string;
+	}>;
+}
+
+const { guide, relatedGuides } = Astro.props;
+const { Content } = await render(guide);
+---
+
+<KoGuide {...guide.data} slug={guide.id} relatedGuides={relatedGuides}>
+	<Content />
+</KoGuide>

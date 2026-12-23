@@ -217,14 +217,16 @@ hr {
 	gap: 0.5rem;
 }
 
-/* Keep embedded LiveEventsStrip cards aligned when placed inside .prose MDX */
-main .prose .live-events-strip ul.event-cards {
+/* Keep embedded LiveEventsStrip lists aligned when placed inside .prose MDX */
+main .prose .live-events-strip ul.event-cards,
+main .prose .live-events-strip ul.fallback-highlights {
 	padding-left: 0;
 	margin: 0 0 1.25rem;
 	list-style: none;
 }
 
-main .prose .live-events-strip ul.event-cards > li {
+main .prose .live-events-strip ul.event-cards > li,
+main .prose .live-events-strip ul.fallback-highlights > li {
 	margin-bottom: 0;
 }
 

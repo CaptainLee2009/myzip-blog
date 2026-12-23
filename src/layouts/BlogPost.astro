@@ -38,7 +38,7 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 		<main class="article-main">
 			<article>
 				<header class="article-header">
-					<a href="/blog" class="back-link">&larr; All stories</a>
+					<a href="/blog/" class="back-link">&larr; All stories</a>
 					<div class="article-meta">
 						{category && <span class="badge">{category}</span>}
 						<FormattedDate date={pubDate} />
@@ -89,21 +89,21 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 								<div class="cta-actions">
 									<a
 										class="btn-primary"
-										href="https://my.zip/us/19106?s=share&utm_source=blog&utm_medium=story_cta"
+										href="https://my.zip/us/19106?r=blog_cta&s=share&utm_source=blog&utm_medium=story_cta"
 									>
 										Philadelphia &middot; 19106 &rarr;
 									</a>
 									<a
 										class="btn-secondary"
-										href="https://my.zip/us/63401?s=share&utm_source=blog&utm_medium=story_cta"
+										href="https://my.zip/us/63401?r=blog_cta&s=share&utm_source=blog&utm_medium=story_cta"
 									>
 										Hannibal &middot; 63401
 									</a>
 									<a
 										class="btn-secondary"
-										href="https://my.zip/kr/03045?s=share&utm_source=blog&utm_medium=story_cta"
+										href="https://my.zip/kr/locality/kr_11110?r=blog_cta&s=share&utm_source=blog&utm_medium=story_cta"
 									>
-										Seoul &middot; 03045
+										Seoul Jongno &middot; 종로구
 									</a>
 									<button type="button" class="btn-secondary" id="copy-story-link">Copy link</button>
 								</div>
@@ -114,20 +114,20 @@ const ogImagePath = slug ? `/og/${slug}.png` : '/og/default.png';
 									<span class="badge">Live on my.zip</span>
 									<h3>See what's happening in your neighborhood right now.</h3>
 									<p>
-										No account required to browse. Open a live local timeline or tap <strong>Interested</strong> on an
-										upcoming neighborhood event.
+										No account required to browse. Open a live local timeline for daily neighborhood updates,
+										verified local spots, and community posts.
 									</p>
 								</div>
 								<div class="cta-actions">
 									<a
 										class="btn-primary"
-										href={`https://my.zip/us/${targetZip}/events?s=share&utm_source=blog&utm_medium=story_cta`}
+										href={`https://my.zip/us/${targetZip}?r=blog_cta&s=share&utm_source=blog&utm_medium=story_cta`}
 									>
-										Browse {targetZip} Events &rarr;
+										Open {targetZip} Timeline &rarr;
 									</a>
 									<a
 										class="btn-secondary"
-										href={`https://my.zip/us/${altZip}/events?s=share&utm_source=blog&utm_medium=story_cta`}
+										href={`https://my.zip/us/${altZip}?r=blog_cta&s=share&utm_source=blog&utm_medium=story_cta`}
 									>
 										SF {altZip}
 									</a>

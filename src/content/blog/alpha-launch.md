@@ -11,7 +11,7 @@ Today we are opening MyZip to our first wave of alpha testers.
 
 MyZip is a Hyper-local Agentic Timeline. You see posts, questions, events, and updates from people in your ZIP code — and only your ZIP code. No algorithm deciding what is relevant. Just your neighborhood, in chronological order.
 
-You navigate to a ZIP code like [my.zip/us/95129](https://my.zip/us/95129) and see everything happening there. You can post text, ask questions, share local photos, and follow threads from your neighbors.
+You navigate to a ZIP code like [my.zip/us/95129](https://my.zip/us/95129?r=blog_cta&s=share&utm_source=blog&utm_medium=story) and see everything happening there. You can post text, ask questions, share local photos, and follow threads from your neighbors.
 
 ## Why we built it
 
@@ -40,7 +40,7 @@ We deliberately kept scope small. Things not in the alpha:
 
 ## How to get access
 
-Sign up for free at [my.zip](https://my.zip). No invite needed — just pick your ZIP code and you are in.
+Sign up for free at [my.zip](https://my.zip?r=blog_cta&s=share&utm_source=blog&utm_medium=story). No invite needed — just pick your ZIP code and you are in.
 
 ## What comes next
 

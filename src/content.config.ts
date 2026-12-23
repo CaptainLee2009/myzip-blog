@@ -20,4 +20,21 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const ko = defineCollection({
+	loader: glob({ base: './src/content/ko', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		updatedDate: z.coerce.date().optional(),
+		category: z.string().optional(),
+		localityId: z.string(),
+		localityName: z.string(),
+		regionName: z.string(),
+		cohort: z.string(),
+		primaryUrl: z.string().url(),
+		weekendUrl: z.string().url(),
+	}),
+});
+
+export const collections = { blog, ko };

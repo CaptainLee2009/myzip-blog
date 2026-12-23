@@ -2,13 +2,13 @@
 title: 'Why Auto-Scraped SF Event Calendars Break: Lessons from Auditing 94107 & 94102'
 description: 'What we learned hand-auditing 21 upcoming San Francisco events across SoMa, Dogpatch, Hayes Valley, and Civic Center — and why automated neighborhood scrapers lose resident trust.'
 pubDate: '2026-11-28'
-updatedDate: '2026-11-28'
+updatedDate: '2026-12-22'
 heroImage: '../../assets/neighborhood.jpg'
 category: 'Field Notes'
 ctaZip: '94107'
 ---
 
-When we started building [MyZip](https://my.zip?s=share&utm_source=blog&utm_medium=data_essay), the obvious engineering move for neighborhood events was automation: point a cron job at public `.ics` calendars, Meetup feeds, and event platforms, geocode the venues, and fill every San Francisco ZIP code overnight.
+When we started building [MyZip](https://my.zip?r=blog_cta&s=share&utm_source=blog&utm_medium=data_essay), the obvious engineering move for neighborhood events was automation: point a cron job at public `.ics` calendars, Meetup feeds, and event platforms, geocode the venues, and fill every San Francisco ZIP code overnight.
 
 We tried it. Within a week, we shut the automated importer off and switched to hand-curated Monday and Thursday drops across our two San Francisco pilot ZIP codes — **`94107`** (SoMa, Potrero Hill, Dogpatch) and **`94102`** (Hayes Valley, Civic Center).
 
@@ -51,4 +51,4 @@ Automation is great for **freshness and distribution** — syncing our verified 
 
 But **editorial judgment still belongs to humans**: checking the actual ZIP code of every venue, verifying that the official organizer link returns `200`, summarizing why a neighbor should care in two sentences, and sending traffic straight to the host's own RSVP page.
 
-If you curate events for San Francisco or run a recurring meetup in `94107` or `94102`, browse the live boards on [my.zip/us/94107/events](https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=data_essay) or [my.zip/us/94102/events](https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=data_essay) — zero login wall, and every card points back to the organizer.
+If you curate events for San Francisco or run a recurring meetup in `94107` or `94102`, browse the live neighborhood timelines on [my.zip/us/94107](https://my.zip/us/94107?r=blog_cta&s=share&utm_source=blog&utm_medium=data_essay) or [my.zip/us/94102](https://my.zip/us/94102?r=blog_cta&s=share&utm_source=blog&utm_medium=data_essay) — zero login wall, and every card points back to the organizer.

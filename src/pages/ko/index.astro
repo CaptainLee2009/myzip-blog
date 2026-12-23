@@ -1,0 +1,256 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+
+const guides = (await getCollection('ko')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+function readingMinutesKo(body?: string): number {
+	const chars = (body || '').replace(/\s+/g, '').length;
+	return Math.max(2, Math.round(chars / 450));
+}
+
+const pageTitle = '한국 동네 생활 가이드';
+const pageDescription =
+	'성수동, 강남구, 분당·판교 주민을 위한 매일의 동네 생활 가이드 — 아침 날씨·초미세먼지, 동네 소식, 로컬 카페·식당, 팝업과 주말 코스까지.';
+const alternates = [
+	{ hreflang: 'ko', href: 'https://blog.my.zip/ko/' },
+	{ hreflang: 'en', href: 'https://blog.my.zip/' },
+	{ hreflang: 'x-default', href: 'https://blog.my.zip/' },
+];
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead
+			title={pageTitle}
+			description={pageDescription}
+			ogImagePath="/og/ko/default.png"
+			lang="ko"
+			alternates={alternates}
+		/>
+	</head>
+	<body class="ko-page">
+		<Header lang="ko" />
+		<main>
+			<section class="hero">
+				<span class="badge">매일 여는 동네 생활 홈</span>
+				<h1>우리 동네의 하루를 한 화면에.</h1>
+				<p class="hero-sub">
+					주말 여행 정보만 모아둔 페이지가 아닙니다. 출근 전 기온과 초미세먼지, 걸어서 닿는 로컬
+					카페·식당, 동네 소식과 팝업, 그리고 여유로운 주말 코스까지
+					<a href="https://my.zip/kr/locality/kr_11200?r=blog_ko_home&s=share&utm_source=blog&utm_medium=hero">MyZip</a>
+					타임라인을 일상에서 활용하는 방법을 정리했습니다.
+				</p>
+
+				<div class="pilot-pills" aria-label="한국 주요 동네 타임라인 바로가기">
+					<span class="pills-label">실시간 동네 홈:</span>
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						성수동 · 성동구
+					</a>
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_11680?r=blog_kr_gangnam&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						강남구
+					</a>
+					<a
+						class="pill pill-featured"
+						href="https://my.zip/kr/locality/kr_41135?r=blog_kr_bundang&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						분당 · 판교
+					</a>
+					<a
+						class="pill"
+						href="https://my.zip/kr/weekend?r=blog_ko_home&s=share&utm_source=blog&utm_medium=pilot_pill"
+					>
+						주말 나들이 코스 (보너스)
+					</a>
+				</div>
+			</section>
+
+			<section class="guides-section" aria-label="동네별 생활 가이드">
+				<div class="section-head">
+					<h2>동네별 생활 가이드</h2>
+					<a href="/blog/" class="all-link">English Stories &rarr;</a>
+				</div>
+
+				<ul class="guide-grid">
+					{
+						guides.map((guide) => (
+							<li>
+								<article class="guide-card">
+									<div class="meta-row">
+										<span class="cat-label">{guide.data.localityName}</span>
+										<span>&middot;</span>
+										<span>{guide.data.regionName}</span>
+										<span>&middot;</span>
+										<FormattedDate date={guide.data.pubDate} lang="ko" />
+										<span>&middot;</span>
+										<span>약 {readingMinutesKo(guide.body)}분</span>
+									</div>
+									<h3>
+										<a href={`/ko/${guide.id}/`}>{guide.data.title}</a>
+									</h3>
+									<p>{guide.data.description}</p>
+									<div class="card-links">
+										<a class="read-more" href={`/ko/${guide.id}/`}>
+											가이드 읽기 &rarr;
+										</a>
+										<a class="timeline-link" href={guide.data.primaryUrl}>
+											실시간 동네 홈 열기
+										</a>
+									</div>
+								</article>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer lang="ko" />
+	</body>
+</html>
+<style>
+	.ko-page {
+		word-break: keep-all;
+	}
+	.hero {
+		padding: 1.25rem 0 2.25rem;
+		max-width: 760px;
+	}
+	.hero h1 {
+		margin-top: 0.9rem;
+		margin-bottom: 0.85rem;
+		line-height: 1.28;
+	}
+	.hero-sub {
+		font-size: 1.06rem;
+		line-height: 1.72;
+		color: var(--ink-muted);
+		margin-bottom: 1.4rem;
+	}
+	.pilot-pills {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.88rem;
+	}
+	.pills-label {
+		color: var(--ink-subtle);
+		font-weight: 700;
+		margin-right: 0.2rem;
+	}
+	.pill {
+		padding: 0.36rem 0.85rem;
+		border-radius: 999px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--ink-muted);
+		text-decoration: none;
+		font-weight: 700;
+		transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+	}
+	.pill-featured {
+		background: var(--accent-soft);
+		border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+		color: var(--accent);
+	}
+	.pill:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+	.section-head h2 {
+		margin: 0;
+		font-size: 1.35rem;
+	}
+	.all-link {
+		font-size: 0.88rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.guide-grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.15rem;
+	}
+	.guide-card {
+		padding: 1.45rem 1.5rem;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+	.guide-card:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow-sm);
+	}
+	.meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.82rem;
+		color: var(--ink-subtle);
+		margin-bottom: 0.55rem;
+	}
+	.cat-label {
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.guide-card h3 {
+		margin: 0 0 0.55rem;
+		font-size: 1.32rem;
+		line-height: 1.38;
+	}
+	.guide-card h3 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.guide-card h3 a:hover {
+		color: var(--accent);
+	}
+	.guide-card p {
+		margin: 0 0 1rem;
+		font-size: 0.96rem;
+		line-height: 1.65;
+	}
+	.card-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+	.read-more {
+		text-decoration: none;
+		color: var(--accent);
+	}
+	.timeline-link {
+		text-decoration: none;
+		color: var(--ink-muted);
+	}
+	.timeline-link:hover {
+		color: var(--accent);
+	}
+</style>

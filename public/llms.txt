@@ -4,17 +4,27 @@
 
 ## Live Neighborhood Timelines on my.zip
 
-- [SF SoMa / Potrero / Dogpatch · 94107 Events](https://my.zip/us/94107/events): Hand-curated local events, builder nights, and community happenings in 94107.
-- [SF Civic Center / Hayes Valley · 94102 Events](https://my.zip/us/94102/events): Hand-curated neighborhood events, markets, and arts in 94102.
-- [South Korea Neighborhood Hub · /kr](https://my.zip/kr): Korean neighborhood timelines across Seoul, Bundang/Pangyo, and Gwangju (login-free).
-- [Korea Weekend Picks · /kr/weekend](https://my.zip/kr/weekend): Curated weekend exhibitions, pop-ups, and family picks across Seongsu, Gangnam, Bundang/Pangyo, and Gwangju Buk-gu.
-- [San Jose · 95129](https://my.zip/us/95129): Live West San Jose neighborhood timeline.
-- [MyZip Home](https://my.zip): Browse any US ZIP code or search for your neighborhood with zero login wall.
+- [SF SoMa / Potrero / Dogpatch · 94107](https://my.zip/us/94107?r=blog_cta): Daily neighborhood timeline, local updates, and curated happenings in 94107.
+- [SF Civic Center / Hayes Valley · 94102](https://my.zip/us/94102?r=blog_cta): Daily neighborhood timeline, markets, and civic updates in 94102.
+- [Seoul Seongsu · 성동구 (kr_11200)](https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu): Daily neighborhood timeline for Seongsu / Seongdong-gu (weather, air quality, neighborhood updates, cafés/restaurants, pop-ups).
+- [Seoul Gangnam · 강남구 (kr_11680)](https://my.zip/kr/locality/kr_11680?r=blog_kr_gangnam): Daily neighborhood timeline for Gangnam-gu.
+- [Bundang · Pangyo · 성남시 분당구 (kr_41135)](https://my.zip/kr/locality/kr_41135?r=blog_kr_bundang): Daily neighborhood timeline for Bundang & Pangyo.
+- [Korea Weekend Picks · /kr/weekend](https://my.zip/kr/weekend?r=blog_cta): Secondary weekend exhibitions, pop-ups, and family picks across Korea.
+- [San Jose · 95129](https://my.zip/us/95129?r=blog_cta): Live West San Jose neighborhood timeline.
+- [MyZip Home](https://my.zip?r=blog_cta): Browse any neighborhood timeline with zero login wall.
+
+## Korean Daily Neighborhood Guides (/ko/)
+
+- [한국 동네 생활 가이드 허브](https://blog.my.zip/ko/): 성수동, 강남구, 분당·판교 주민을 위한 매일의 동네 생활 가이드 모음.
+- [성수동·성동구 동네 생활 가이드](https://blog.my.zip/ko/seongsu-daily-guide/): 매일 아침 날씨·초미세먼지, 서울숲·연무장길 동네 소식, 로컬 카페·식당과 팝업 활용법.
+- [강남구 동네 생활 가이드](https://blog.my.zip/ko/gangnam-daily-guide/): 테헤란로·양재천·선정릉 생활권 주민을 위한 출퇴근·점심·전시 로컬 홈 가이드.
+- [분당·판교 동네 생활 가이드](https://blog.my.zip/ko/bundang-pangyo-daily-guide/): 판교테크노밸리·정자동·탄천 생활권 주민을 위한 매일의 동네 홈 가이드.
 
 ## Ghost in my zip (AI-Recreated Historical Personas)
 
-- [Philadelphia · 19106](https://my.zip/us/19106): Benjamin Franklin, clearly labeled as an AI recreation.
-- [Hannibal · 63401](https://my.zip/us/63401): Mark Twain, clearly labeled as an AI recreation.
+- [Philadelphia · 19106](https://my.zip/us/19106?r=blog_cta): Benjamin Franklin, clearly labeled as an AI recreation.
+- [Hannibal · 63401](https://my.zip/us/63401?r=blog_cta): Mark Twain, clearly labeled as an AI recreation.
+- [Seoul Jongno-gu · 종로구](https://my.zip/kr/locality/kr_11110?r=blog_cta): King Sejong the Great in Jongno-gu, clearly labeled as an AI recreation.
 
 ## Stories on blog.my.zip
 

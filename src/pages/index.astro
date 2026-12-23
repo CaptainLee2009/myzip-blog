@@ -5,9 +5,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 
 const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const koGuides = (await getCollection('ko')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
@@ -17,12 +20,25 @@ function readingMinutes(body?: string): number {
 }
 
 const [featured, ...rest] = posts;
+const homeTitle = 'MyZip Blog — Hyper-Local Neighborhood Stories & Guides';
+const homeDescription =
+	'Neighborhood guides, San Francisco local data audits, and product notes from MyZip — calm, login-free timelines for real places.';
+const homeAlternates = [
+	{ hreflang: 'en', href: 'https://blog.my.zip/' },
+	{ hreflang: 'ko', href: 'https://blog.my.zip/ko/' },
+	{ hreflang: 'x-default', href: 'https://blog.my.zip/' },
+];
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={SITE_TITLE}
+			fullTitleOverride={homeTitle}
+			description={homeDescription}
+			alternates={homeAlternates}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -31,15 +47,17 @@ const [featured, ...rest] = posts;
 				<span class="badge">Hyper-Local Agentic Timeline</span>
 				<h1>Stories from the neighborhood.</h1>
 				<p class="hero-sub">
-					Updates and stories from <a href="https://my.zip?s=share&utm_source=blog&utm_medium=hero">MyZip</a> — live timelines for your ZIP code.
+					Updates and stories from <a href="https://my.zip?r=blog_home&s=share&utm_source=blog&utm_medium=hero">MyZip</a> — live daily timelines for your neighborhood.
 				</p>
 
 				<div class="pilot-pills" aria-label="Featured live neighborhoods">
 					<span class="pills-label">Live right now:</span>
-					<a class="pill pill-featured" href="https://my.zip/us/94107/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF SoMa · 94107 Events</a>
-					<a class="pill pill-featured" href="https://my.zip/us/94102/events?s=share&utm_source=blog&utm_medium=pilot_pill">SF Hayes Valley · 94102 Events</a>
-					<a class="pill pill-featured" href="https://my.zip/kr/weekend?s=share&utm_source=blog&utm_medium=pilot_pill">Korea Weekend Picks · /kr/weekend</a>
-					<a class="pill" href="https://my.zip/us/95129?s=share&utm_source=blog&utm_medium=pilot_pill">San Jose · 95129</a>
+					<a class="pill pill-featured" href="https://my.zip/us/94107?r=blog_home&s=share&utm_source=blog&utm_medium=pilot_pill">SF SoMa · 94107</a>
+					<a class="pill pill-featured" href="https://my.zip/us/94102?r=blog_home&s=share&utm_source=blog&utm_medium=pilot_pill">SF Hayes Valley · 94102</a>
+					<a class="pill pill-featured" href="https://my.zip/kr/locality/kr_11200?r=blog_kr_seongsu&s=share&utm_source=blog&utm_medium=pilot_pill">성수동 · Seongsu</a>
+					<a class="pill pill-featured" href="https://my.zip/kr/locality/kr_11680?r=blog_kr_gangnam&s=share&utm_source=blog&utm_medium=pilot_pill">강남구 · Gangnam</a>
+					<a class="pill pill-featured" href="https://my.zip/kr/locality/kr_41135?r=blog_kr_bundang&s=share&utm_source=blog&utm_medium=pilot_pill">분당·판교 · Bundang</a>
+					<a class="pill" href="https://my.zip/us/95129?r=blog_home&s=share&utm_source=blog&utm_medium=pilot_pill">San Jose · 95129</a>
 				</div>
 
 				<form class="zip-jump" id="zip-jump-form" action="https://my.zip/search" method="get">
@@ -87,7 +105,7 @@ const [featured, ...rest] = posts;
 					<section class="archive-section" aria-label="More stories">
 						<div class="section-head">
 							<h2>Recent Stories</h2>
-							<a href="/blog" class="all-link">View all &rarr;</a>
+							<a href="/blog/" class="all-link">View all &rarr;</a>
 						</div>
 						<ul class="post-grid">
 							{rest.map((post) => (
@@ -110,6 +128,33 @@ const [featured, ...rest] = posts;
 					</section>
 				)
 			}
+
+			{
+				koGuides.length > 0 && (
+					<section class="ko-section" aria-label="Korean daily neighborhood guides">
+						<div class="section-head">
+							<h2>한국 동네 생활 가이드 (KR)</h2>
+							<a href="/ko/" class="all-link">전체 보기 &rarr;</a>
+						</div>
+						<ul class="post-grid">
+							{koGuides.map((guide) => (
+								<li>
+									<a class="post-card" href={`/ko/${guide.id}/`} hreflang="ko">
+										<div class="meta-row">
+											<span class="cat-label">{guide.data.localityName}</span>
+											<span class="meta-sep">&middot;</span>
+											<FormattedDate date={guide.data.pubDate} lang="ko" />
+										</div>
+										<h3>{guide.data.title}</h3>
+										<p>{guide.data.description}</p>
+										<span class="read-more">가이드 읽기 &rarr;</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
 		</main>
 		<Footer />
 		<script>
@@ -121,9 +166,9 @@ const [featured, ...rest] = posts;
 				form.addEventListener('submit', (event) => {
 					event.preventDefault();
 					const raw = String(input.value || '').trim();
-					const utm = 's=share&utm_source=blog&utm_medium=hero_jump';
+					const utm = 'r=blog_home&s=share&utm_source=blog&utm_medium=hero_jump';
 					const attribution = getOrCaptureAttribution();
-					let dest = `https://my.zip/us/94107/events?${utm}`;
+					let dest = `https://my.zip/us/94107?${utm}`;
 					if (raw) {
 						const usZipMatch = raw.match(/^(\d{5})(?:-\d{4})?$/);
 						dest = usZipMatch
@@ -313,6 +358,9 @@ const [featured, ...rest] = posts;
 		font-size: 0.93rem;
 		flex: 1;
 		margin-bottom: 0.85rem;
+	}
+	.ko-section {
+		margin-top: 3rem;
 	}
 	@media (max-width: 820px) {
 		.featured-card {

@@ -5,10 +5,11 @@ export interface OgCardOptions {
 	description: string;
 	category?: string;
 	dateLabel?: string;
+	subtitle?: string;
 }
 
 const OG_FONT_STACK =
-	"DejaVu Sans, Liberation Sans, Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, Helvetica, sans-serif";
+	"Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif";
 
 function escapeXml(value: string): string {
 	return value
@@ -143,6 +144,7 @@ export async function renderOgCardPng({
 	description,
 	category = 'Dispatches',
 	dateLabel = 'my.zip',
+	subtitle = 'Hyper-local Agentic Timeline',
 }: OgCardOptions): Promise<Uint8Array> {
 	const titleLines = wrapLines(title, 30, 3);
 	const descLines = wrapLines(description, 72, 2);
@@ -156,6 +158,7 @@ export async function renderOgCardPng({
 	const safeCategory = escapeXml(rawCategory);
 	const badgeWidth = Math.max(124, Math.min(380, Math.round(visualWidth(rawCategory) * 11 + 44)));
 	const safeDate = escapeXml(dateLabel);
+	const safeSubtitle = escapeXml(subtitle);
 
 	const titleSpans = titleLines
 		.map(
@@ -201,7 +204,7 @@ export async function renderOgCardPng({
 
   <line x1="84" y1="534" x2="1116" y2="534" stroke="#cbd5e1" stroke-width="1.5" />
   <text x="84" y="576" font-family="${OG_FONT_STACK}" font-size="22" font-weight="700" fill="#2563eb">blog.my.zip</text>
-  <text x="232" y="576" font-family="${OG_FONT_STACK}" font-size="21" font-weight="400" fill="#64748b">·  Hyper-local Agentic Timeline</text>
+  <text x="232" y="576" font-family="${OG_FONT_STACK}" font-size="21" font-weight="400" fill="#64748b">·  ${safeSubtitle}</text>
   <text x="1116" y="576" text-anchor="end" font-family="${OG_FONT_STACK}" font-size="21" font-weight="700" fill="#475569">${safeDate}</text>
 </svg>`;
 
